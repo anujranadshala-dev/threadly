@@ -283,7 +283,7 @@ const getMyOrders = defineTool({
   description:
     "The signed-in shopper's recent orders with status, delivery estimate and items. Use for order tracking questions.",
   schema: z.object({
-    order_number: z.string().max(40).optional().describe('A specific order number, e.g. MYN-…'),
+    order_number: z.string().max(40).optional().describe('A specific order number, e.g. THR-…'),
     limit: z.number().int().min(1).max(10).default(5),
   }),
   requiresAuth: true,

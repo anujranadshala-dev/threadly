@@ -23,7 +23,7 @@ type RoleFilter = 'all' | Role | 'blocked';
 const ROLE_LABEL: Record<Role, string> = { user: 'Shopper', seller: 'Seller', admin: 'Admin' };
 const ROLE_STYLE: Record<Role, string> = {
   user: 'bg-gray-100 text-gray-700',
-  seller: 'bg-rose-50 text-rose-700',
+  seller: 'bg-teal-50 text-teal-700',
   admin: 'bg-violet-50 text-violet-800',
 };
 
@@ -108,7 +108,7 @@ export const UsersTab: React.FC<{ currentUserId: string }> = ({ currentUserId })
             <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> Loading users…
           </p>
         ) : isError ? (
-          <p role="alert" className="p-6 text-sm text-rose-700">
+          <p role="alert" className="p-6 text-sm text-red-700">
             {getApiError(error).message}
           </p>
         ) : users.length === 0 ? (
@@ -188,7 +188,7 @@ const UserRow: React.FC<{ user: AdminUser; isYou: boolean; onOpen: () => void }>
       >
         <Avatar name={user.name} src={user.avatarUrl} size={32} />
         <span className="min-w-0">
-          <span className="block font-semibold text-gray-900 group-hover:text-rose-700 truncate">
+          <span className="block font-semibold text-gray-900 group-hover:text-teal-700 truncate">
             {user.name}
             {isYou && <span className="ml-1.5 text-[11px] font-bold text-gray-500">(you)</span>}
           </span>
@@ -273,7 +273,7 @@ const UserDetail: React.FC<{ userId: string; isYou: boolean; onClose: () => void
             <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> Loading account…
           </p>
         ) : isError || !user ? (
-          <p role="alert" className="text-sm text-rose-700">
+          <p role="alert" className="text-sm text-red-700">
             {getApiError(error).message}
           </p>
         ) : (
@@ -351,7 +351,7 @@ const UserDetail: React.FC<{ userId: string; isYou: boolean; onClose: () => void
                             `Block ${user.name}? They're signed out everywhere and can't log in until unblocked.`,
                           )
                         }
-                        className="px-4 py-2 bg-white border border-gray-300 text-rose-700 text-xs font-extrabold uppercase tracking-wider rounded-lg hover:border-rose-400 disabled:opacity-50 cursor-pointer inline-flex items-center gap-1.5"
+                        className="px-4 py-2 bg-white border border-gray-300 text-red-700 text-xs font-extrabold uppercase tracking-wider rounded-lg hover:border-red-400 disabled:opacity-50 cursor-pointer inline-flex items-center gap-1.5"
                       >
                         <Ban className="w-4 h-4" aria-hidden="true" /> Block
                       </button>
@@ -370,7 +370,7 @@ const UserDetail: React.FC<{ userId: string; isYou: boolean; onClose: () => void
                     </p>
                   )}
                   {actionError && (
-                    <p role="alert" className="mt-2 text-xs font-bold text-rose-700">
+                    <p role="alert" className="mt-2 text-xs font-bold text-red-700">
                       {actionError}
                     </p>
                   )}

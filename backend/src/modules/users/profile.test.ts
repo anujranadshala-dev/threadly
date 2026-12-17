@@ -186,7 +186,7 @@ describe('delete account', () => {
   it('is blocked while an order is on its way, and for admins', async () => {
     const u = await createUser('user', 'password123');
     await Order.collection.insertOne({
-      orderNumber: `MYN-T-${Date.now()}`,
+      orderNumber: `THR-T-${Date.now()}`,
       userId: u.user._id,
       status: 'SHIPPED',
       items: [],

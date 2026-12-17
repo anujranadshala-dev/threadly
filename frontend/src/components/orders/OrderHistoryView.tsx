@@ -71,7 +71,7 @@ export const OrderHistoryView: React.FC = () => {
       <Modal onClose={close} title="My orders" maxWidth="max-w-4xl" className="max-h-[90vh] flex flex-col">
         <div className="p-4 sm:p-6 border-b border-gray-100 flex items-center justify-between bg-white">
           <div className="flex items-center gap-2">
-            <Package className="w-5 h-5 text-rose-700" aria-hidden="true" />
+            <Package className="w-5 h-5 text-teal-700" aria-hidden="true" />
             <p className="text-base font-extrabold text-gray-900 uppercase tracking-tight">
               My Orders & Tracking
             </p>
@@ -98,7 +98,7 @@ export const OrderHistoryView: React.FC = () => {
           {message && (
             <p
               role={message.ok ? 'status' : 'alert'}
-              className={`text-xs font-bold p-3 rounded-lg border ${message.ok ? 'text-emerald-800 bg-emerald-50 border-emerald-200' : 'text-rose-700 bg-rose-50 border-rose-200'}`}
+              className={`text-xs font-bold p-3 rounded-lg border ${message.ok ? 'text-emerald-800 bg-emerald-50 border-emerald-200' : 'text-red-700 bg-red-50 border-red-200'}`}
             >
               {message.text}
             </p>
@@ -106,11 +106,11 @@ export const OrderHistoryView: React.FC = () => {
 
           {isLoading ? (
             <div className="py-16 flex justify-center" role="status">
-              <Loader2 className="w-6 h-6 animate-spin text-rose-700" aria-label="Loading orders" />
+              <Loader2 className="w-6 h-6 animate-spin text-teal-700" aria-label="Loading orders" />
             </div>
           ) : orders.length === 0 ? (
             <div className="py-16 text-center space-y-4">
-              <div className="w-16 h-16 bg-rose-50 text-rose-500 rounded-full flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 bg-teal-50 text-teal-500 rounded-full flex items-center justify-center mx-auto">
                 <Package className="w-8 h-8" aria-hidden="true" />
               </div>
               <p className="text-sm font-extrabold text-gray-900 uppercase">No Orders Placed Yet</p>
@@ -139,7 +139,7 @@ export const OrderHistoryView: React.FC = () => {
                         <button
                           onClick={() => handleCancel(order)}
                           disabled={busyId === order.id}
-                          className="px-3 py-1.5 border border-gray-300 text-gray-700 text-xs font-extrabold uppercase hover:border-rose-500 hover:text-rose-700 disabled:opacity-50 cursor-pointer"
+                          className="px-3 py-1.5 border border-gray-300 text-gray-700 text-xs font-extrabold uppercase hover:border-red-500 hover:text-red-700 disabled:opacity-50 cursor-pointer"
                         >
                           Cancel
                         </button>

@@ -15,7 +15,7 @@ export const ProductImage: React.FC<Props> = ({ src, alt, className = '', brand,
       <div
         role="img"
         aria-label={alt}
-        className={`${className} flex flex-col items-center justify-center gap-1 bg-[#f5f5f6] text-[#696b79]`}
+        className={`${className} flex flex-col items-center justify-center gap-1 bg-[#fafaf9] text-[#57534e]`}
       >
         <ImageOff className="w-6 h-6" aria-hidden="true" />
         {brand && <span className="text-[10px] font-extrabold uppercase tracking-wider">{brand}</span>}

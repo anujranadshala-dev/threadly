@@ -160,8 +160,8 @@ describe('tool execution guardrails', () => {
       estimatedDeliveryDate: new Date(),
     };
     await Order.create([
-      { ...base, orderNumber: `MYN-ALICE-${Date.now()}`, userId: alice.user._id },
-      { ...base, orderNumber: `MYN-BOB-${Date.now()}`, userId: bob.user._id },
+      { ...base, orderNumber: `THR-ALICE-${Date.now()}`, userId: alice.user._id },
+      { ...base, orderNumber: `THR-BOB-${Date.now()}`, userId: bob.user._id },
     ]);
     const out = (await executeTool('get_my_orders', {}, { userId: alice.user.id })).result as {
       orders: { order_number: string; status: string }[];

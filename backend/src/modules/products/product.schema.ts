@@ -11,7 +11,7 @@ export const SORT_OPTIONS = [
   'rating',
 ] as const;
 
-/** Comma-separated list in the query string → string[] ("Nike,Puma" → ["Nike", "Puma"]). */
+/** Comma-separated list in the query string → string[] ("Pacewell,Trailmark" → ["Pacewell", "Trailmark"]). */
 const csv = z
   .string()
   .transform(v =>
@@ -27,7 +27,7 @@ export const ListProductsQuery = z
     search: z.string().trim().max(100).optional(),
     category: z.enum(CATEGORIES).optional(),
     gender: z.enum(GENDERS).optional(),
-    brands: csv.optional().openapi({ type: 'string', example: 'Roadster,Nike' }),
+    brands: csv.optional().openapi({ type: 'string', example: 'Northloom,Pacewell' }),
     minPrice: z.coerce.number().min(0).optional(),
     maxPrice: z.coerce.number().min(0).optional(),
     discountMin: z.coerce.number().int().min(0).max(99).optional(),

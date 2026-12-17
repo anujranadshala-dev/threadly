@@ -45,12 +45,12 @@ export const ProductCard: React.FC<ProductCardProps> = memo(({ product }) => {
 
   return (
     <article
-      className="editorial-card group relative bg-white border border-[#eaeaec] overflow-hidden flex flex-col h-full"
+      className="editorial-card group relative bg-white border border-[#e7e5e4] overflow-hidden flex flex-col h-full"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Image Container */}
-      <div className="relative aspect-[3/4] bg-[#f5f5f6] overflow-hidden">
+      <div className="relative aspect-[3/4] bg-[#fafaf9] overflow-hidden">
         <Link to={`/product/${product.slug}`} aria-label={`${product.brand} ${product.title}`}>
           <ProductImage
             src={imageSrc}
@@ -68,45 +68,45 @@ export const ProductCard: React.FC<ProductCardProps> = memo(({ product }) => {
           aria-label={isWishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
           className={`absolute top-3 right-3 w-8 h-8 flex items-center justify-center transition-all shadow-xs cursor-pointer ${
             isWishlisted
-              ? 'bg-[#d81b55] text-white'
-              : 'bg-white/90 backdrop-blur-sm text-[#282c3f] hover:text-[#d81b55] hover:bg-white'
+              ? 'bg-[#0f766e] text-white'
+              : 'bg-white/90 backdrop-blur-sm text-[#1c1917] hover:text-[#0f766e] hover:bg-white'
           }`}
         >
           <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-current' : ''}`} />
         </button>
 
         {product.isTrending && (
-          <span className="absolute top-3 left-3 bg-[#d81b55] text-white font-extrabold text-[9px] uppercase tracking-widest px-2 py-0.5 shadow-xs">
+          <span className="absolute top-3 left-3 bg-[#0f766e] text-white font-extrabold text-[9px] uppercase tracking-widest px-2 py-0.5 shadow-xs">
             Editorial Pick
           </span>
         )}
 
-        <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm px-2 py-1 flex items-center gap-1 text-[11px] font-extrabold text-[#282c3f] border border-[#eaeaec]">
+        <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm px-2 py-1 flex items-center gap-1 text-[11px] font-extrabold text-[#1c1917] border border-[#e7e5e4]">
           <span>{product.rating}</span>
           <Star className="w-3 h-3 fill-amber-400 text-amber-400" aria-label="stars" />
-          <span className="text-[#696b79] font-normal" aria-hidden="true">
+          <span className="text-[#57534e] font-normal" aria-hidden="true">
             |
           </span>
-          <span className="text-[#696b79] font-medium">{product.ratingsCount}</span>
+          <span className="text-[#57534e] font-medium">{product.ratingsCount}</span>
         </div>
 
         {/* Quick Size Selector. Shown on hover, and also on keyboard focus for accessibility. */}
         <div
-          className={`absolute inset-x-0 bottom-0 bg-white/95 backdrop-blur-md p-3 border-t border-[#eaeaec] transition-all duration-200 focus-within:opacity-100 focus-within:translate-y-0 ${
+          className={`absolute inset-x-0 bottom-0 bg-white/95 backdrop-blur-md p-3 border-t border-[#e7e5e4] transition-all duration-200 focus-within:opacity-100 focus-within:translate-y-0 ${
             isHovered
               ? 'opacity-100 translate-y-0'
               : 'opacity-0 translate-y-2 pointer-events-none focus-within:pointer-events-auto'
           }`}
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[10px] font-black uppercase tracking-wider text-[#696b79]">
+            <span className="text-[10px] font-black uppercase tracking-wider text-[#57534e]">
               Select Size
             </span>
             <button
               onClick={handleQuickAdd}
               disabled={addedSuccess || adding}
               className={`px-3 py-1 text-xs font-black tracking-wider uppercase transition-all flex items-center gap-1 cursor-pointer ${
-                addedSuccess ? 'bg-emerald-700 text-white' : 'bg-[#d81b55] hover:bg-[#282c3f] text-white'
+                addedSuccess ? 'bg-emerald-700 text-white' : 'bg-[#0f766e] hover:bg-[#1c1917] text-white'
               }`}
             >
               {addedSuccess ? (
@@ -121,7 +121,7 @@ export const ProductCard: React.FC<ProductCardProps> = memo(({ product }) => {
             </button>
           </div>
           {addError && (
-            <p role="alert" className="text-[10px] font-bold text-rose-700 mb-1">
+            <p role="alert" className="text-[10px] font-bold text-red-700 mb-1">
               {addError}
             </p>
           )}
@@ -134,8 +134,8 @@ export const ProductCard: React.FC<ProductCardProps> = memo(({ product }) => {
                 onClick={() => setSelectedSize(sz)}
                 className={`px-2 py-0.5 text-[10px] font-extrabold border transition-colors cursor-pointer ${
                   selectedSize === sz
-                    ? 'border-[#d81b55] bg-rose-50 text-[#d81b55]'
-                    : 'border-[#eaeaec] text-[#282c3f] hover:border-[#282c3f]'
+                    ? 'border-[#0f766e] bg-teal-50 text-[#0f766e]'
+                    : 'border-[#e7e5e4] text-[#1c1917] hover:border-[#1c1917]'
                 }`}
               >
                 {sz}
@@ -148,20 +148,20 @@ export const ProductCard: React.FC<ProductCardProps> = memo(({ product }) => {
       {/* Card Details */}
       <Link to={`/product/${product.slug}`} className="p-3.5 flex flex-col flex-1 justify-between bg-white">
         <div>
-          <h3 className="font-extrabold text-xs uppercase tracking-wider text-[#282c3f] truncate">
+          <h3 className="font-extrabold text-xs uppercase tracking-wider text-[#1c1917] truncate">
             {product.brand}
           </h3>
-          <p className="text-xs text-[#696b79] font-medium truncate mt-0.5">{product.title}</p>
+          <p className="text-xs text-[#57534e] font-medium truncate mt-0.5">{product.title}</p>
         </div>
 
         <div className="mt-3 flex items-center gap-2 flex-wrap">
-          <span className="font-black text-sm text-[#282c3f]">{formatPrice(product.price)}</span>
+          <span className="font-black text-sm text-[#1c1917]">{formatPrice(product.price)}</span>
           {product.originalPrice > product.price && (
             <>
-              <span className="text-xs text-[#696b79] line-through font-medium">
+              <span className="text-xs text-[#57534e] line-through font-medium">
                 {formatPrice(product.originalPrice)}
               </span>
-              <span className="text-[11px] font-extrabold text-[#d81b55]">
+              <span className="text-[11px] font-extrabold text-[#0f766e]">
                 ({product.discountPercentage}% OFF)
               </span>
             </>

@@ -39,10 +39,10 @@ export function generateOpenApiDocument() {
   return new OpenApiGeneratorV31(registry.definitions).generateDocument({
     openapi: '3.1.0',
     info: {
-      title: 'Myntra Clone API',
+      title: 'Threadly API',
       version: process.env.npm_package_version ?? '0.1.0',
       description:
-        'REST API for the Myntra clone. All responses use the envelope `{ success, data }` or `{ success: false, error }`.',
+        'REST API for Threadly, a fashion store with an AI shopping assistant. All responses use the envelope `{ success, data }` or `{ success: false, error }`.',
     },
     servers: [{ url: '/api/v1' }],
   });

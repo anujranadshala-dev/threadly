@@ -1,7 +1,7 @@
 [
   {
     "title": "Men Slim Fit Printed Casual Shirt",
-    "brand": "Roadster",
+    "brand": "Northloom",
     "description": "Cotton breathable casual printed shirt with buttoned placket, curved hemline, and chest patch pocket.",
     "category": "Men",
     "subCategory": "Topwear",
@@ -30,7 +30,7 @@
   },
   {
     "title": "Women Floral Printed A-Line Ethnic Kurta",
-    "brand": "Anouk",
+    "brand": "Kesar & Co.",
     "description": "Elegant mustard yellow floral printed A-line kurta with round neck, three-quarter sleeves, and flared hem.",
     "category": "Women",
     "subCategory": "Indianwear",
@@ -56,8 +56,8 @@
     }
   },
   {
-    "title": "Unisex Revolution 6 Running Shoes",
-    "brand": "Nike",
+    "title": "Unisex Featherlite Running Shoes",
+    "brand": "Pacewell",
     "description": "Lightweight breathable mesh running shoes with foam midsole for responsive cushioning and plush comfort.",
     "category": "Footwear",
     "subCategory": "Sports Shoes",
@@ -73,7 +73,7 @@
     "ratingsCount": 4520,
     "isTrending": true,
     "isNewArrival": false,
-    "tags": ["Running", "Sports", "Nike", "Sneakers"],
+    "tags": ["Running", "Sports", "Pacewell", "Sneakers"],
     "specifications": {
       "Upper Material": "Breathable Mesh",
       "Sole Material": "Rubber Traction",
@@ -84,7 +84,7 @@
   },
   {
     "title": "Men Solid Biker Leather Jacket",
-    "brand": "HRX",
+    "brand": "Stride Lab",
     "description": "Black solid biker leather jacket with zip closure, stand collar, two pockets, and polyester lining.",
     "category": "Men",
     "subCategory": "Jackets",
@@ -100,7 +100,7 @@
     "ratingsCount": 880,
     "isTrending": false,
     "isNewArrival": true,
-    "tags": ["Biker", "Leather", "Winter", "HRX"],
+    "tags": ["Biker", "Leather", "Winter", "Stride Lab"],
     "specifications": {
       "Material": "Synthetic Faux Leather",
       "Closure": "Zipper",
@@ -110,7 +110,7 @@
   },
   {
     "title": "Women High-Rise Stretch Denim Jeans",
-    "brand": "Levi's",
+    "brand": "Indigo Mill",
     "description": "Classic high-rise dark indigo denim jeans with super stretch fabric, 5 pockets, and zip fly.",
     "category": "Women",
     "subCategory": "Bottomwear",
@@ -136,7 +136,7 @@
   },
   {
     "title": "Kids Boys Printed Cotton T-Shirt & Shorts Set",
-    "brand": "Nautica Kids",
+    "brand": "Little Harbour",
     "description": "Comfortable pure cotton graphic printed crew neck t-shirt paired with matching drawstring shorts.",
     "category": "Kids",
     "subCategory": "Boys Clothing",
@@ -161,7 +161,7 @@
   },
   {
     "title": "Minimalist Ceramic Table Lamp & Bedside Light",
-    "brand": "Home Centre",
+    "brand": "Hearthwell",
     "description": "Modern ambient ceramic table lamp with linen fabric shade for cozy bedroom and living space lighting.",
     "category": "Home & Living",
     "subCategory": "Lighting",
@@ -187,7 +187,7 @@
   },
   {
     "title": "Hydrating Vitamin C Glow Face Serum (30ml)",
-    "brand": "MACCARON",
+    "brand": "Glowroot",
     "description": "Dermatologically tested Vitamin C face serum infused with Hyaluronic Acid for radiant skin tone.",
     "category": "Beauty",
     "subCategory": "Skincare",

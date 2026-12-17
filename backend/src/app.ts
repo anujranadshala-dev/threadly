@@ -72,7 +72,7 @@ export function createApp(): Express {
   app.use(
     '/api/docs',
     swaggerUi.serve,
-    swaggerUi.setup(openApiDocument, { customSiteTitle: 'Myntra Clone API' }),
+    swaggerUi.setup(openApiDocument, { customSiteTitle: 'Threadly API' }),
   );
 
   app.use(notFoundHandler);

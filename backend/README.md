@@ -1,4 +1,4 @@
-# Myntra Clone: API
+# Threadly: API
 
 Express 5 + TypeScript + MongoDB. Base URL: `/api/v1`. Interactive docs: **`/api/docs`** (raw spec: `/api/docs.json`).
 
@@ -94,7 +94,7 @@ can force either one.
 
 |                | Atlas Search (`$search`)                                                                  | Native fallback                 |
 | -------------- | ----------------------------------------------------------------------------------------- | ------------------------------- |
-| Typos          | `fuzzy: { maxEdits: 1, prefixLength: 1 }`: "nkie" finds Nike                              | none                            |
+| Typos          | `fuzzy: { maxEdits: 1, prefixLength: 1 }`: "pacwell" finds Pacewell                       | none                            |
 | Relevance      | field boosts title 6 › brand 5 › subCategory 3 › tags 2 › description 1, English stemming | weighted `$text`                |
 | Autocomplete   | edge-gram `autocomplete` fields (brand, subCategory, title)                               | case-insensitive prefix match   |
 | Filters        | non-scoring `filter` clauses (`equals`, `in`, `range`) inside `$search`                   | regular query on B-tree indexes |
@@ -184,7 +184,7 @@ Each index exists for a specific query, with fields ordered by the **ESR rule (E
 | -------------------------------- | ------------------------ | --------------------- | ---------------------------------------- |
 | Men, under ₹2000, price low→high | 20,000 + in-memory SORT  | **24**                | `IXSCAN(category_price) → FETCH → LIMIT` |
 | Footwear, most popular           | 20,000 + SORT            | **24**                | `IXSCAN(category_popularity)`            |
-| Brand = Nike, price high→low     | 20,000 + SORT            | **24**                | `IXSCAN(brand_price)` (walked backwards) |
+| Brand = Pacewell, price high→low | 20,000 + SORT            | **24**                | `IXSCAN(brand_price)` (walked backwards) |
 | New arrivals                     | 20,000 + SORT            | **24**                | `IXSCAN(newest)`                         |
 
 Tests in `product.test.ts` assert these plans (no COLLSCAN, no SORT stage), so an index regression fails CI.

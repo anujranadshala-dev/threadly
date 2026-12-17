@@ -1,4 +1,4 @@
-# Myntra Clone: Frontend
+# Threadly: Frontend
 
 React 19 + TypeScript + Vite + Redux Toolkit + React Router 7 + Tailwind CSS 4.
 

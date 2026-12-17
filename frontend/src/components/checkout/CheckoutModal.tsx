@@ -124,11 +124,11 @@ export const CheckoutModal: React.FC = () => {
     return (
       <Modal onClose={close} title="Checkout" maxWidth="max-w-md">
         <div className="p-10 text-center space-y-4">
-          <ShoppingBag className="w-10 h-10 text-rose-500 mx-auto" aria-hidden="true" />
+          <ShoppingBag className="w-10 h-10 text-teal-500 mx-auto" aria-hidden="true" />
           <p className="text-sm font-extrabold uppercase">Your bag is empty</p>
           <button
             onClick={close}
-            className="px-6 py-2.5 bg-rose-600 text-white font-bold text-xs uppercase rounded-lg hover:bg-rose-700"
+            className="px-6 py-2.5 bg-teal-700 text-white font-bold text-xs uppercase rounded-lg hover:bg-teal-800"
           >
             Continue Shopping
           </button>
@@ -165,7 +165,7 @@ export const CheckoutModal: React.FC = () => {
 
         <div className="p-4 sm:p-6 overflow-y-auto space-y-6 flex-1">
           {addressesLoading ? (
-            <Loader2 className="w-5 h-5 animate-spin text-rose-700" aria-label="Loading addresses" />
+            <Loader2 className="w-5 h-5 animate-spin text-teal-700" aria-label="Loading addresses" />
           ) : (
             <AddressManager
               addresses={addresses}
@@ -186,9 +186,9 @@ export const CheckoutModal: React.FC = () => {
               {PAYMENT_OPTIONS.map(opt => (
                 <label
                   key={opt.method}
-                  className={`p-4 rounded-xl border-2 flex items-center gap-3 cursor-pointer transition-all has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-rose-300 ${
+                  className={`p-4 rounded-xl border-2 flex items-center gap-3 cursor-pointer transition-all has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teal-300 ${
                     paymentMethod === opt.method
-                      ? 'border-rose-600 bg-rose-50/40 shadow-sm'
+                      ? 'border-teal-600 bg-teal-50/40 shadow-sm'
                       : 'border-gray-200 bg-white hover:border-gray-300'
                   }`}
                 >
@@ -220,7 +220,7 @@ export const CheckoutModal: React.FC = () => {
           {errorMessage && (
             <p
               role="alert"
-              className="text-xs font-bold text-rose-700 bg-rose-50 p-3 rounded-lg border border-rose-200"
+              className="text-xs font-bold text-red-700 bg-red-50 p-3 rounded-lg border border-red-200"
             >
               {errorMessage}
             </p>
@@ -230,14 +230,14 @@ export const CheckoutModal: React.FC = () => {
         <div className="p-4 sm:p-6 border-t border-gray-100 bg-white flex items-center justify-between gap-4">
           <div>
             <span className="text-[10px] font-extrabold uppercase text-gray-500 block">Total Payable</span>
-            <span className="text-xl font-black text-rose-700">
+            <span className="text-xl font-black text-teal-700">
               {summary ? formatPrice(summary.totalAmount) : '–'}
             </span>
           </div>
           <button
             onClick={handlePlaceOrder}
             disabled={isProcessing || !selectedAddress || !cart?.checkoutReady}
-            className="px-6 sm:px-8 py-3.5 bg-rose-600 text-white font-extrabold text-xs uppercase tracking-wider rounded-xl shadow-xl hover:bg-rose-700 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+            className="px-6 sm:px-8 py-3.5 bg-teal-700 text-white font-extrabold text-xs uppercase tracking-wider rounded-xl shadow-xl hover:bg-teal-800 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
           >
             {isProcessing ? (
               <>

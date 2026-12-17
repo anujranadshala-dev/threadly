@@ -25,7 +25,7 @@ const operator = (input: Record<string, string>, opts?: { includeBrands?: boolea
 
 describe('Atlas Search pipelines', () => {
   it('weighted, typo-tolerant text matching across fields', () => {
-    const { compound } = operator({ search: 'nkie shoes' });
+    const { compound } = operator({ search: 'pacwell shoes' });
     const should = (compound.must[0].compound as { should: Clause[] }).should;
     const byPath = Object.fromEntries(should.map(c => [c.text.path, c.text]));
     expect(Object.keys(byPath)).toEqual(['title', 'brand', 'subCategory', 'tags', 'description']);
@@ -40,7 +40,7 @@ describe('Atlas Search pipelines', () => {
       search: 'shirt',
       category: 'Men',
       gender: 'Men',
-      brands: 'Nike,Puma',
+      brands: 'Pacewell,Trailmark',
       maxPrice: '2000',
       discountMin: '30',
       minRating: '4',
@@ -49,7 +49,7 @@ describe('Atlas Search pipelines', () => {
       { equals: { path: 'isActive', value: true } },
       { equals: { path: 'category', value: 'Men' } },
       { in: { path: 'gender', value: ['Men', 'Unisex'] } },
-      { in: { path: 'brand', value: ['Nike', 'Puma'] } },
+      { in: { path: 'brand', value: ['Pacewell', 'Trailmark'] } },
       { range: { path: 'price', lte: 2000 } },
       { range: { path: 'discountPercentage', gte: 30 } },
       { range: { path: 'rating', gte: 4 } },
@@ -57,9 +57,9 @@ describe('Atlas Search pipelines', () => {
   });
 
   it('brand facet ignores the brand filter; total respects it', () => {
-    const meta = buildMetaPipelines(q({ search: 'shirt', brands: 'Nike' }));
-    expect(JSON.stringify(meta.total)).toContain('"brand","value":["Nike"]');
-    expect(JSON.stringify(meta.facets)).not.toContain('["Nike"]');
+    const meta = buildMetaPipelines(q({ search: 'shirt', brands: 'Pacewell' }));
+    expect(JSON.stringify(meta.total)).toContain('"brand","value":["Pacewell"]');
+    expect(JSON.stringify(meta.facets)).not.toContain('["Pacewell"]');
   });
 
   it('explicit sorts run inside $search; relevance keeps the score order', () => {

@@ -103,15 +103,15 @@ describe('cart', () => {
     const cheap = await createProduct(seller.user.id, { price: 500, originalPrice: 1000 });
     await api.add({ productId: cheap.id, size: 'M' }).expect(200);
     expect((await api.coupon('NOPE').expect(422)).body.error.details[0].message).toBe('Invalid coupon code');
-    expect((await api.coupon('MYNTRA200').expect(422)).body.error.details[0].message).toMatch(
-      /more to use MYNTRA200/,
+    expect((await api.coupon('THREADLY200').expect(422)).body.error.details[0].message).toMatch(
+      /more to use THREADLY200/,
     );
 
     const pricey = await createProduct(seller.user.id, { price: 2500, originalPrice: 5000 });
     await api.add({ productId: pricey.id, size: 'M' }).expect(200);
-    const res = await api.coupon('myntra200').expect(200);
+    const res = await api.coupon('threadly200').expect(200);
     expect(res.body.data.summary).toMatchObject({
-      couponCode: 'MYNTRA200',
+      couponCode: 'THREADLY200',
       couponDiscount: 200,
       totalAmount: 2800,
     });
@@ -119,7 +119,7 @@ describe('cart', () => {
 
   it('lists available coupons publicly', async () => {
     const res = await request(app).get('/api/v1/coupons').expect(200);
-    expect(res.body.data.map((c: { code: string }) => c.code)).toContain('MYNTRA200');
+    expect(res.body.data.map((c: { code: string }) => c.code)).toContain('THREADLY200');
   });
 });
 

@@ -18,7 +18,7 @@ export interface Coupon {
 
 export const COUPONS: readonly Coupon[] = [
   {
-    code: 'MYNTRA200',
+    code: 'THREADLY200',
     description: 'Flat ₹200 off on orders above ₹1999',
     type: 'flat',
     value: 200,

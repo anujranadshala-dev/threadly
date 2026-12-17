@@ -47,7 +47,7 @@ export const AdminOrderDetail: React.FC<{ orderId: string; onClose: () => void }
             <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> Loading order…
           </p>
         ) : isError || !order ? (
-          <p role="alert" className="text-sm text-rose-700">
+          <p role="alert" className="text-sm text-red-700">
             {getApiError(error).message}
           </p>
         ) : (
@@ -115,7 +115,7 @@ export const AdminOrderDetail: React.FC<{ orderId: string; onClose: () => void }
                       {i.slug ? (
                         <Link
                           to={`/product/${i.slug}`}
-                          className="block truncate text-gray-900 hover:text-rose-700"
+                          className="block truncate text-gray-900 hover:text-teal-700"
                         >
                           {i.title}
                         </Link>
@@ -177,7 +177,7 @@ export const AdminOrderDetail: React.FC<{ orderId: string; onClose: () => void }
                 <ol className="space-y-2">
                   {[...order.statusHistory].reverse().map((h, n) => (
                     <li key={n} className="flex gap-2">
-                      <span className="mt-1.5 w-2 h-2 rounded-full bg-rose-500 shrink-0" aria-hidden="true" />
+                      <span className="mt-1.5 w-2 h-2 rounded-full bg-teal-500 shrink-0" aria-hidden="true" />
                       <div>
                         <p className="font-bold text-gray-900">{ORDER_STATUS_LABEL[h.status]}</p>
                         <p className="text-xs text-gray-600">
@@ -246,7 +246,7 @@ const StatusPanel: React.FC<{ orderId: string; current: OrderStatus }> = ({ orde
             onClick={() => move(s)}
             className={
               s === 'CANCELLED'
-                ? 'px-4 py-2 border border-gray-300 text-gray-800 text-xs font-extrabold uppercase tracking-wider rounded-lg hover:border-rose-400 hover:text-rose-700 cursor-pointer disabled:opacity-50'
+                ? 'px-4 py-2 border border-gray-300 text-gray-800 text-xs font-extrabold uppercase tracking-wider rounded-lg hover:border-red-400 hover:text-red-700 cursor-pointer disabled:opacity-50'
                 : primaryBtn
             }
           >
@@ -258,7 +258,7 @@ const StatusPanel: React.FC<{ orderId: string; current: OrderStatus }> = ({ orde
         )}
       </div>
       {error && (
-        <p role="alert" className="mt-2 text-xs font-bold text-rose-700">
+        <p role="alert" className="mt-2 text-xs font-bold text-red-700">
           {error}
         </p>
       )}
@@ -312,7 +312,7 @@ const RefundPanel: React.FC<{ orderId: string; amount: number }> = ({ orderId, a
         </button>
       </div>
       {error && (
-        <p role="alert" className="mt-2 text-xs font-bold text-rose-700">
+        <p role="alert" className="mt-2 text-xs font-bold text-red-700">
           {error}
         </p>
       )}

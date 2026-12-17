@@ -24,7 +24,7 @@ import { formatPrice } from '@/utils/format';
 
 const PINCODE_REGEX = /^[1-9]\d{5}$/;
 
-/** Route component for /product/:productId (accepts an id or a slug, e.g. /product/nike-running-shoes-3fa9c1). */
+/** Route component for /product/:productId (accepts an id or a slug, e.g. /product/pacewell-running-shoes-3fa9c1). */
 export const ProductDetailModal: React.FC = () => {
   const { productId } = useParams();
   const navigate = useNavigate();
@@ -35,7 +35,7 @@ export const ProductDetailModal: React.FC = () => {
     return (
       <Modal onClose={close} title="Loading product" maxWidth="max-w-md">
         <div className="p-16 flex justify-center" role="status">
-          <Loader2 className="w-8 h-8 animate-spin text-rose-700" aria-label="Loading" />
+          <Loader2 className="w-8 h-8 animate-spin text-teal-700" aria-label="Loading" />
         </div>
       </Modal>
     );
@@ -45,11 +45,11 @@ export const ProductDetailModal: React.FC = () => {
     return (
       <Modal onClose={close} title="Product not found" maxWidth="max-w-md">
         <div className="p-10 text-center space-y-4">
-          <PackageX className="w-10 h-10 text-rose-500 mx-auto" aria-hidden="true" />
+          <PackageX className="w-10 h-10 text-teal-500 mx-auto" aria-hidden="true" />
           <p className="text-sm font-extrabold uppercase">This product is no longer available</p>
           <button
             onClick={close}
-            className="px-6 py-2.5 bg-rose-600 text-white font-bold text-xs uppercase rounded-lg hover:bg-rose-700"
+            className="px-6 py-2.5 bg-teal-700 text-white font-bold text-xs uppercase rounded-lg hover:bg-teal-800"
           >
             Continue Shopping
           </button>
@@ -90,7 +90,7 @@ const ProductDetail: React.FC<{ product: Product; onClose: () => void }> = ({ pr
   };
 
   const handleAdd = async () => {
-    // Like Myntra, require an explicit size choice instead of silently picking the first one.
+    // Require an explicit size choice instead of silently picking the first one.
     if (!selectedSize) {
       setSizeError(true);
       return;
@@ -133,7 +133,7 @@ const ProductDetail: React.FC<{ product: Product; onClose: () => void }> = ({ pr
             className="w-full h-full object-cover object-top"
           />
           {product.discountPercentage > 0 && (
-            <span className="absolute top-3 left-3 bg-rose-600 text-white font-extrabold text-xs px-2.5 py-1 rounded shadow">
+            <span className="absolute top-3 left-3 bg-teal-700 text-white font-extrabold text-xs px-2.5 py-1 rounded shadow">
               {product.discountPercentage}% OFF
             </span>
           )}
@@ -149,7 +149,7 @@ const ProductDetail: React.FC<{ product: Product; onClose: () => void }> = ({ pr
                 aria-pressed={activeImage === img}
                 className={`w-16 h-20 shrink-0 rounded-lg overflow-hidden border-2 transition-all ${
                   activeImage === img
-                    ? 'border-rose-600 ring-2 ring-rose-200'
+                    ? 'border-teal-600 ring-2 ring-teal-200'
                     : 'border-gray-200 opacity-70 hover:opacity-100'
                 }`}
               >
@@ -193,7 +193,7 @@ const ProductDetail: React.FC<{ product: Product; onClose: () => void }> = ({ pr
                 <span className="text-sm text-gray-500 line-through">
                   MRP {formatPrice(product.originalPrice)}
                 </span>
-                <span className="text-sm font-extrabold text-rose-700">
+                <span className="text-sm font-extrabold text-teal-700">
                   ({product.discountPercentage}% OFF)
                 </span>
               </>
@@ -211,7 +211,7 @@ const ProductDetail: React.FC<{ product: Product; onClose: () => void }> = ({ pr
             <button
               onClick={() => setShowSizeGuide(open => !open)}
               aria-expanded={showSizeGuide}
-              className="text-xs font-bold text-rose-700 hover:underline flex items-center gap-1 cursor-pointer"
+              className="text-xs font-bold text-teal-700 hover:underline flex items-center gap-1 cursor-pointer"
             >
               <Ruler className="w-3.5 h-3.5" aria-hidden="true" /> Size Chart
             </button>
@@ -230,9 +230,9 @@ const ProductDetail: React.FC<{ product: Product; onClose: () => void }> = ({ pr
                 }}
                 className={`min-w-12 h-12 px-2 rounded-xl text-xs font-bold border-2 transition-all cursor-pointer ${
                   selectedSize === size
-                    ? 'border-rose-600 bg-rose-50 text-rose-700 shadow-sm'
+                    ? 'border-teal-600 bg-teal-50 text-teal-700 shadow-sm'
                     : sizeError
-                      ? 'border-rose-300 text-gray-700'
+                      ? 'border-teal-300 text-gray-700'
                       : 'border-gray-200 text-gray-700 hover:border-gray-400'
                 }`}
               >
@@ -241,7 +241,7 @@ const ProductDetail: React.FC<{ product: Product; onClose: () => void }> = ({ pr
             ))}
           </div>
           {sizeError && (
-            <p role="alert" className="text-[11px] font-bold text-rose-700 mt-2">
+            <p role="alert" className="text-[11px] font-bold text-red-700 mt-2">
               Please select a size
             </p>
           )}
@@ -273,7 +273,7 @@ const ProductDetail: React.FC<{ product: Product; onClose: () => void }> = ({ pr
             <button
               onClick={handleAdd}
               disabled={adding || product.stock === 0}
-              className="flex-1 py-3.5 rounded-xl font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer bg-rose-600 text-white hover:bg-rose-700"
+              className="flex-1 py-3.5 rounded-xl font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer bg-teal-700 text-white hover:bg-teal-800"
             >
               <ShoppingBag className="w-4 h-4" aria-hidden="true" /> Add to Bag
             </button>
@@ -284,12 +284,12 @@ const ProductDetail: React.FC<{ product: Product; onClose: () => void }> = ({ pr
             aria-pressed={isWishlisted}
             className={`px-5 py-3.5 rounded-xl border-2 font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer ${
               isWishlisted
-                ? 'border-rose-500 bg-rose-50 text-rose-700'
-                : 'border-gray-200 text-gray-800 hover:border-rose-500 hover:text-rose-700'
+                ? 'border-teal-500 bg-teal-50 text-teal-700'
+                : 'border-gray-200 text-gray-800 hover:border-teal-500 hover:text-teal-700'
             }`}
           >
             <Heart
-              className={`w-4 h-4 ${isWishlisted ? 'fill-current text-rose-700' : ''}`}
+              className={`w-4 h-4 ${isWishlisted ? 'fill-current text-teal-700' : ''}`}
               aria-hidden="true"
             />
             <span>{isWishlisted ? 'Wishlisted' : 'Wishlist'}</span>
@@ -297,7 +297,7 @@ const ProductDetail: React.FC<{ product: Product; onClose: () => void }> = ({ pr
         </div>
 
         {addError && (
-          <p role="alert" className="text-xs font-bold text-rose-700 -mt-3">
+          <p role="alert" className="text-xs font-bold text-red-700 -mt-3">
             {addError}
           </p>
         )}
@@ -311,7 +311,7 @@ const ProductDetail: React.FC<{ product: Product; onClose: () => void }> = ({ pr
           className="bg-gray-50 p-4 rounded-xl border border-gray-100 space-y-2"
         >
           <div className="flex items-center gap-2 text-xs font-extrabold text-gray-900 uppercase">
-            <Truck className="w-4 h-4 text-rose-700" aria-hidden="true" />
+            <Truck className="w-4 h-4 text-teal-700" aria-hidden="true" />
             <span>Delivery Options</span>
           </div>
           <div className="flex gap-2">
@@ -325,7 +325,7 @@ const ProductDetail: React.FC<{ product: Product; onClose: () => void }> = ({ pr
                 value={pincode}
                 onChange={e => setPincode(e.target.value.replace(/\D/g, ''))}
                 placeholder="Enter PIN code"
-                className="w-full bg-white border border-gray-200 text-xs rounded-lg pl-8 pr-3 py-2 font-semibold focus:outline-none focus:border-rose-500"
+                className="w-full bg-white border border-gray-200 text-xs rounded-lg pl-8 pr-3 py-2 font-semibold focus:outline-none focus:border-teal-500"
               />
             </div>
             <button
@@ -339,7 +339,7 @@ const ProductDetail: React.FC<{ product: Product; onClose: () => void }> = ({ pr
             <p
               role="status"
               className={`text-[11px] font-semibold flex items-center gap-1 mt-1 ${
-                pincodeStatus.ok ? 'text-emerald-700' : 'text-rose-700'
+                pincodeStatus.ok ? 'text-emerald-700' : 'text-teal-700'
               }`}
             >
               {pincodeStatus.ok ? (

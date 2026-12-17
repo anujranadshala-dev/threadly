@@ -135,7 +135,7 @@ sellerOrderRouter.get('/', validate({ query: ListQuery }), async (req, res) => {
 const OrderSchema = z
   .object({
     id: z.string(),
-    orderNumber: z.string().openapi({ example: 'MYN-M5X2K9AB-4F1A' }),
+    orderNumber: z.string().openapi({ example: 'THR-M5X2K9AB-4F1A' }),
     userId: z.string(),
     items: z.array(
       z.object({

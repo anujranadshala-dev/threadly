@@ -67,9 +67,9 @@ const CASES: Case[] = [
   },
   {
     name: 'brand in query',
-    message: 'do you have Roadster shirts?',
+    message: 'do you have Northloom shirts?',
     tool: 'search_products',
-    args: a => lower(a.query).includes('roadster'),
+    args: a => lower(a.query).includes('northloom'),
   },
   {
     name: 'gift budget',
@@ -119,7 +119,7 @@ const CASES: Case[] = [
   },
   {
     name: "can't: apply coupon",
-    message: 'apply coupon MYNTRA200 to my bag',
+    message: 'apply coupon THREADLY200 to my bag',
     signedIn: true,
     tool: null,
     text: t => saysCant(t) && /bag/i.test(t),

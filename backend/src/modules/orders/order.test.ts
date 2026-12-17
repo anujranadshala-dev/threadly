@@ -74,7 +74,7 @@ describe('checkout (COD)', () => {
       pricing: { subtotal: 3000, totalAmount: 3000 },
       shippingAddress: { city: 'Bengaluru' },
     });
-    expect(order.orderNumber).toMatch(/^MYN-/);
+    expect(order.orderNumber).toMatch(/^THR-/);
     expect(order.items[0]).toMatchObject({ title: p.title, price: 1500, quantity: 2 });
     expect(res.body.data.payment).toBeNull();
     expect(await stockOf(p.id)).toBe(8);

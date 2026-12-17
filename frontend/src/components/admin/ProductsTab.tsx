@@ -129,7 +129,7 @@ export const ProductsTab: React.FC<ProductsTabProps> = ({
       {deleteError && (
         <p
           role="alert"
-          className="mb-3 text-xs font-bold text-rose-700 bg-rose-50 p-2.5 rounded-lg border border-rose-200"
+          className="mb-3 text-xs font-bold text-red-700 bg-red-50 p-2.5 rounded-lg border border-red-200"
         >
           {deleteError}
         </p>
@@ -141,7 +141,7 @@ export const ProductsTab: React.FC<ProductsTabProps> = ({
             <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> Loading products…
           </p>
         ) : isError ? (
-          <p role="alert" className="p-6 text-sm text-rose-700">
+          <p role="alert" className="p-6 text-sm text-red-700">
             {getApiError(error).message}
           </p>
         ) : products.length === 0 ? (
@@ -190,14 +190,14 @@ export const ProductsTab: React.FC<ProductsTabProps> = ({
                           <p className="text-[10px] font-extrabold uppercase text-gray-500">
                             {p.brand}
                             {isAdmin && scope === 'all' && p.sellerId === userId && (
-                              <span className="ml-1.5 px-1.5 py-px rounded bg-rose-50 text-rose-700 normal-case">
+                              <span className="ml-1.5 px-1.5 py-px rounded bg-teal-50 text-teal-700 normal-case">
                                 Yours
                               </span>
                             )}
                           </p>
                           <Link
                             to={`/product/${p.slug}`}
-                            className="block font-semibold text-gray-900 hover:text-rose-700 truncate max-w-[280px]"
+                            className="block font-semibold text-gray-900 hover:text-teal-700 truncate max-w-[280px]"
                           >
                             {p.title}
                           </Link>
@@ -222,7 +222,7 @@ export const ProductsTab: React.FC<ProductsTabProps> = ({
                           type="button"
                           onClick={() => setEditing(p)}
                           aria-label={`Edit ${p.title}`}
-                          className="p-1.5 text-gray-600 hover:text-rose-700 hover:bg-rose-50 rounded-lg cursor-pointer"
+                          className="p-1.5 text-gray-600 hover:text-teal-700 hover:bg-teal-50 rounded-lg cursor-pointer"
                         >
                           <Edit2 className="w-4 h-4" />
                         </button>
@@ -231,7 +231,7 @@ export const ProductsTab: React.FC<ProductsTabProps> = ({
                           onClick={() => handleDelete(p)}
                           disabled={deleteState.isLoading}
                           aria-label={`Delete ${p.title}`}
-                          className="p-1.5 text-gray-600 hover:text-rose-700 hover:bg-rose-50 rounded-lg cursor-pointer disabled:opacity-40"
+                          className="p-1.5 text-gray-600 hover:text-red-700 hover:bg-red-50 rounded-lg cursor-pointer disabled:opacity-40"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -473,7 +473,7 @@ const ProductForm: React.FC<{ product: Product | null; onClose: () => void }> = 
                     key={p.label}
                     type="button"
                     onClick={() => setForm(f => ({ ...f, sizes: p.sizes.join(', ') }))}
-                    className="px-2 py-1 text-[11px] font-bold rounded-full border border-gray-300 text-gray-700 hover:border-rose-400 hover:text-rose-700 cursor-pointer"
+                    className="px-2 py-1 text-[11px] font-bold rounded-full border border-gray-300 text-gray-700 hover:border-teal-400 hover:text-teal-700 cursor-pointer"
                   >
                     {p.label}
                   </button>
@@ -539,7 +539,7 @@ const ProductForm: React.FC<{ product: Product | null; onClose: () => void }> = 
           {error && (
             <p
               role="alert"
-              className="text-xs font-bold text-rose-700 bg-rose-50 p-2.5 rounded-lg border border-rose-200"
+              className="text-xs font-bold text-red-700 bg-red-50 p-2.5 rounded-lg border border-red-200"
             >
               {error}
             </p>

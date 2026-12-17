@@ -33,7 +33,7 @@ export const Avatar: React.FC<AvatarProps> = ({ name, src, size = 40, className 
     <span
       aria-hidden="true"
       style={style}
-      className={`rounded-full bg-rose-100 text-rose-800 font-black flex items-center justify-center shrink-0 ${className}`}
+      className={`rounded-full bg-teal-100 text-teal-800 font-black flex items-center justify-center shrink-0 ${className}`}
     >
       {initials || '?'}
     </span>

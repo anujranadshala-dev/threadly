@@ -17,7 +17,7 @@ jobs:
       run:
         working-directory: backend
     env:
-      MONGODB_URI: mongodb://127.0.0.1:27017/myntra_evals?replicaSet=rs0
+      MONGODB_URI: mongodb://127.0.0.1:27017/threadly_evals?replicaSet=rs0
       JWT_ACCESS_SECRET: ci-evals-secret-that-is-longer-than-32-characters
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       SEARCH_ENGINE: native

@@ -22,7 +22,7 @@ const replSet = await MongoMemoryReplSet.create({
 });
 
 console.log(
-  `\nMongoDB dev replica set running.\n  MONGODB_URI=mongodb://127.0.0.1:${PORT}/myntra?replicaSet=rs0\n  Data: ${dbPath}\n  Ctrl+C to stop.\n`,
+  `\nMongoDB dev replica set running.\n  MONGODB_URI=mongodb://127.0.0.1:${PORT}/threadly?replicaSet=rs0\n  Data: ${dbPath}\n  Ctrl+C to stop.\n`,
 );
 
 const stop = async () => {

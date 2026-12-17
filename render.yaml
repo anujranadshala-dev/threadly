@@ -2,6 +2,8 @@
 # New → Blueprint → pick this repo. Secrets marked `sync: false` are entered in the Render dashboard.
 services:
   - type: web
+    # The live service's name. Render matches Blueprint services by name, so changing this line alone
+    # creates a second service. See "Renaming the Render service" in docs/DEPLOYMENT.md.
     name: myntra-api
     runtime: node
     rootDir: backend
@@ -30,7 +32,7 @@ services:
       - key: COOKIE_SAMESITE
         value: lax # the web app calls the API through a same-origin Vercel rewrite
       - key: CORS_ORIGINS
-        sync: false # e.g. https://myntra-clone.vercel.app
+        sync: false # e.g. https://threadly.vercel.app
       - key: MONGODB_URI
         sync: false # Atlas connection string
       - key: JWT_ACCESS_SECRET

@@ -9,7 +9,7 @@ import { cosineSimilarity, getEmbedder, queryText } from './embeddings.js';
  * Hybrid retrieval = semantic (vector) + lexical (keyword), fused with Reciprocal Rank Fusion.
  *
  *  vector:  understands intent ("something for a beach wedding" ≈ linen shirts, light colours)
- *  keyword: exact names, brands and numbers ("Roadster", "Air Max 90")
+ *  keyword: exact names, brands and numbers ("Northloom", "Glide 3")
  *  RRF:     score(d) = Σ 1 / (k + rank_i(d)). Uses ranks only, so the two score scales never need calibrating.
  *
  * Vector backend: Atlas $vectorSearch when the products_vector index exists, otherwise an in-memory
