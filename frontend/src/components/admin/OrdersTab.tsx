@@ -65,7 +65,7 @@ export const OrdersTab: React.FC<{ isAdmin: boolean; initialView?: OrdersView }>
             ? refunds
               ? 'Paid orders that were cancelled. Send each refund, then mark it refunded.'
               : 'Open an order for full details. Move it along: processing → shipped → delivered.'
-            : 'Orders that include your products. Only your items are shown; Myntra updates the delivery status.'
+            : 'Orders that include your products. Only your items are shown; Threadly updates the delivery status.'
         }
       >
         {isAdmin && (
@@ -95,7 +95,7 @@ export const OrdersTab: React.FC<{ isAdmin: boolean; initialView?: OrdersView }>
               type="search"
               value={search}
               onChange={e => setSearch(e.target.value)}
-              placeholder="Search by order number, e.g. MYN-SEED-00109"
+              placeholder="Search by order number, e.g. THR-SEED-00109"
               aria-label="Search orders"
               className={`${inputClass} pl-9`}
             />
@@ -131,7 +131,7 @@ export const OrdersTab: React.FC<{ isAdmin: boolean; initialView?: OrdersView }>
           <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> Loading orders…
         </p>
       ) : isError ? (
-        <p role="alert" className="p-6 text-sm text-rose-700">
+        <p role="alert" className="p-6 text-sm text-red-700">
           {getApiError(error).message}
         </p>
       ) : !data || data.items.length === 0 ? (
@@ -254,7 +254,7 @@ const AdminOrderCard: React.FC<{ order: Order; onOpen: () => void }> = ({ order,
               type="button"
               onClick={onOpen}
               aria-label={`View details of order ${order.orderNumber}`}
-              className="text-xs font-bold text-rose-700 hover:underline cursor-pointer"
+              className="text-xs font-bold text-teal-700 hover:underline cursor-pointer"
             >
               Details
             </button>
@@ -267,7 +267,7 @@ const AdminOrderCard: React.FC<{ order: Order; onOpen: () => void }> = ({ order,
                 disabled={isLoading}
                 aria-label={`Update status of order ${order.orderNumber}`}
                 onChange={e => e.target.value && change(e.target.value as OrderStatus)}
-                className="text-xs font-bold border border-gray-300 rounded-lg px-2 py-1.5 bg-white cursor-pointer focus:outline-none focus:border-rose-500"
+                className="text-xs font-bold border border-gray-300 rounded-lg px-2 py-1.5 bg-white cursor-pointer focus:outline-none focus:border-teal-500"
               >
                 <option value="">Move to…</option>
                 {/* Only the transitions the server's state machine allows. */}
@@ -286,7 +286,7 @@ const AdminOrderCard: React.FC<{ order: Order; onOpen: () => void }> = ({ order,
       {error && (
         <p
           role="alert"
-          className="mt-3 text-xs font-bold text-rose-700 bg-rose-50 p-2 rounded-lg border border-rose-200"
+          className="mt-3 text-xs font-bold text-red-700 bg-red-50 p-2 rounded-lg border border-red-200"
         >
           {error}
         </p>

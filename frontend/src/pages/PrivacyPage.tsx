@@ -91,7 +91,7 @@ export const PrivacyPage: React.FC = () => (
           address removed. You can also remove this site's access from your Google account at{' '}
           <a
             href="https://myaccount.google.com/connections"
-            className="text-rose-700 underline"
+            className="text-teal-700 underline"
             target="_blank"
             rel="noreferrer"
           >
@@ -105,8 +105,8 @@ export const PrivacyPage: React.FC = () => (
         <p>
           Questions about this policy: open an issue on the project&apos;s{' '}
           <a
-            href="https://github.com/anujranadshala-dev/myntra-e-commerce/issues"
-            className="text-rose-700 underline"
+            href="https://github.com/anujranadshala-dev/threadly/issues"
+            className="text-teal-700 underline"
             target="_blank"
             rel="noreferrer"
           >
@@ -116,7 +116,7 @@ export const PrivacyPage: React.FC = () => (
         </p>
       </Section>
 
-      <Link to="/" className="inline-block text-xs font-bold text-rose-700 hover:underline">
+      <Link to="/" className="inline-block text-xs font-bold text-teal-700 hover:underline">
         ← Back to the store
       </Link>
     </article>

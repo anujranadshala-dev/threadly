@@ -5,10 +5,10 @@ import { ORDER_STATUS_LABEL } from '@/constants/orders';
 
 /* The same form and button styles as the Profile page, so the dashboard reads as part of the app. */
 export const inputClass =
-  'w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-rose-500 focus:ring-1 focus:ring-rose-200 disabled:bg-gray-50 disabled:text-gray-600';
+  'w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-200 disabled:bg-gray-50 disabled:text-gray-600';
 export const labelClass = 'block text-xs font-bold text-gray-700 mb-1';
 export const primaryBtn =
-  'px-4 py-2 bg-rose-600 text-white text-xs font-extrabold uppercase tracking-wider rounded-lg hover:bg-rose-700 disabled:opacity-50 cursor-pointer inline-flex items-center gap-1.5';
+  'px-4 py-2 bg-teal-700 text-white text-xs font-extrabold uppercase tracking-wider rounded-lg hover:bg-teal-800 disabled:opacity-50 cursor-pointer inline-flex items-center gap-1.5';
 export const secondaryBtn =
   'px-4 py-2 bg-white border border-gray-300 text-gray-800 text-xs font-extrabold uppercase tracking-wider rounded-lg hover:border-gray-400 disabled:opacity-50 cursor-pointer inline-flex items-center gap-1.5';
 export const cardClass = 'bg-white border border-gray-200 rounded-xl';
@@ -53,7 +53,7 @@ export function Segmented<T extends string>({
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
           className={`px-3 py-1.5 text-xs font-bold rounded-md cursor-pointer ${
-            value === o.value ? 'bg-rose-50 text-rose-700' : 'text-gray-600 hover:text-gray-900'
+            value === o.value ? 'bg-teal-50 text-teal-700' : 'text-gray-600 hover:text-gray-900'
           }`}
         >
           {o.label}
@@ -84,7 +84,7 @@ export const StatusBadge: React.FC<{ status: OrderStatus }> = ({ status }) => (
 /** Stock as text + icon, never colour alone. */
 export const StockBadge: React.FC<{ stock: number }> = ({ stock }) =>
   stock === 0 ? (
-    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold bg-rose-50 text-rose-700 whitespace-nowrap">
+    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold bg-teal-50 text-teal-700 whitespace-nowrap">
       <AlertTriangle className="w-3 h-3" aria-hidden="true" /> Out of stock
     </span>
   ) : stock <= 5 ? (
@@ -142,7 +142,7 @@ export const EmptyState: React.FC<{
   children?: React.ReactNode;
 }> = ({ icon, title, text, children }) => (
   <div className="py-12 text-center">
-    <div className="mx-auto mb-3 w-10 h-10 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center">
+    <div className="mx-auto mb-3 w-10 h-10 rounded-full bg-teal-50 text-teal-600 flex items-center justify-center">
       {icon}
     </div>
     <p className="text-sm font-bold text-gray-900">{title}</p>

@@ -1,6 +1,6 @@
 {
-  "name": "Myntra E-Commerce",
-  "description": "Full-stack Myntra clone with product discovery, mega-menu, debounced search, filters, cart, wishlist, address manager, Razorpay/Stripe checkout, order tracking, and admin dashboard.",
+  "name": "Threadly",
+  "description": "Threadly: full-stack fashion e-commerce with Myra, an AI shopping assistant. Product discovery, search, filters, bag, wishlist, addresses, Razorpay checkout, order tracking and a seller/admin dashboard.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

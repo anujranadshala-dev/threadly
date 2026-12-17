@@ -69,7 +69,7 @@ export async function listProducts(q: ListProductsInput) {
   const sort = buildSort(q);
   const projection = q.search ? { score: { $meta: 'textScore' } } : {};
 
-  // Brand facet ignores the brand filter itself, so checking "Nike" doesn't make the other brands disappear.
+  // Brand facet ignores the brand filter itself, so checking "Pacewell" doesn't make the other brands disappear.
   const facetFilter = buildProductFilter(q, { includeBrands: false });
 
   // Independent queries run in parallel: page of items, total count, brand facet.
@@ -115,7 +115,7 @@ const MAX_PRODUCTS = 4;
 
 /**
  * Search-as-you-type.
- *  - atlas:  edge-gram autocomplete with typo tolerance ("addidas" → Adidas)
+ *  - atlas:  edge-gram autocomplete with typo tolerance ("trailmrak" → Trailmark)
  *  - native: case-insensitive prefix match (no typo tolerance), the dev/CI fallback
  */
 export async function suggest(q: string): Promise<Suggestions> {

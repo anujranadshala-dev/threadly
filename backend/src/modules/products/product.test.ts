@@ -21,7 +21,7 @@ beforeAll(async () => {
   await Promise.all([
     createProduct(id, {
       title: 'Slim Fit Casual Shirt',
-      brand: 'Roadster',
+      brand: 'Northloom',
       price: 799,
       originalPrice: 1599,
       ratingsCount: 900,
@@ -37,7 +37,7 @@ beforeAll(async () => {
     }),
     createProduct(id, {
       title: 'Running Shoes',
-      brand: 'Nike',
+      brand: 'Pacewell',
       category: 'Footwear',
       gender: 'Unisex',
       price: 4999,
@@ -47,7 +47,7 @@ beforeAll(async () => {
     }),
     createProduct(id, {
       title: 'Floral Maxi Dress',
-      brand: 'Libas',
+      brand: 'Mehr',
       category: 'Women',
       gender: 'Women',
       price: 1299,
@@ -57,7 +57,7 @@ beforeAll(async () => {
     }),
     createProduct(id, {
       title: 'Denim Jacket',
-      brand: 'Roadster',
+      brand: 'Northloom',
       price: 2199,
       originalPrice: 2999,
       ratingsCount: 120,
@@ -65,7 +65,7 @@ beforeAll(async () => {
     }),
     createProduct(id, {
       title: 'Discontinued Tee',
-      brand: 'Roadster',
+      brand: 'Northloom',
       price: 299,
       originalPrice: 599,
       isActive: false,
@@ -80,7 +80,7 @@ describe('GET /products', () => {
     const res = await list().expect(200);
     expect(res.body.data).toHaveLength(5); // the inactive product is excluded
     expect(res.body.meta).toMatchObject({ page: 1, limit: 24, total: 5, totalPages: 1 });
-    expect(res.body.meta.facets.brands).toEqual(expect.arrayContaining([{ name: 'Roadster', count: 2 }]));
+    expect(res.body.meta.facets.brands).toEqual(expect.arrayContaining([{ name: 'Northloom', count: 2 }]));
     expect(res.body.data[0].id).toBeDefined();
     expect(res.body.data[0]._id).toBeUndefined();
   });
@@ -94,15 +94,15 @@ describe('GET /products', () => {
   });
 
   it('brand filter narrows results, but the brand facet still lists every brand', async () => {
-    const res = await list('?brands=Nike,Libas').expect(200);
+    const res = await list('?brands=Pacewell,Mehr').expect(200);
     expect(res.body.data).toHaveLength(2);
     expect(res.body.meta.facets.brands.length).toBeGreaterThan(2);
   });
 
   it('gender=Men includes Unisex items', async () => {
     const res = await list('?gender=Men').expect(200);
-    expect(res.body.data.map((p: { brand: string }) => p.brand)).toContain('Nike');
-    expect(res.body.data.map((p: { brand: string }) => p.brand)).not.toContain('Libas');
+    expect(res.body.data.map((p: { brand: string }) => p.brand)).toContain('Pacewell');
+    expect(res.body.data.map((p: { brand: string }) => p.brand)).not.toContain('Mehr');
   });
 
   it('discount and rating filters', async () => {
@@ -150,15 +150,15 @@ describe('GET /products/:id and /suggest', () => {
   });
 
   it('suggests brands by prefix', async () => {
-    const res = await request(app).get('/api/v1/products/suggest?q=ro').expect(200);
-    expect(res.body.data.terms).toContain('Roadster');
+    const res = await request(app).get('/api/v1/products/suggest?q=no').expect(200);
+    expect(res.body.data.terms).toContain('Northloom');
   });
 });
 
 describe('product writes (RBAC + ownership)', () => {
   const body = {
     title: 'Graphic Printed Tee',
-    brand: 'HRX',
+    brand: 'Stride Lab',
     category: 'Men',
     images: [IMG],
     price: 499,
@@ -178,7 +178,7 @@ describe('product writes (RBAC + ownership)', () => {
       .send(body)
       .expect(201);
     expect(res.body.data).toMatchObject({ discountPercentage: 50, sellerId: seller.user.id });
-    expect(res.body.data.slug).toMatch(/^hrx-graphic-printed-tee-[a-f0-9]{6}$/);
+    expect(res.body.data.slug).toMatch(/^stride-lab-graphic-printed-tee-[a-f0-9]{6}$/);
   });
 
   it('rejects a selling price above MRP', async () => {
@@ -295,7 +295,7 @@ describe('index usage (more plans)', () => {
 
   it.each([
     [{ category: 'Men' }, 'category_popularity'],
-    [{ brands: 'Roadster', sort: 'price-high-low' }, 'brand_price'],
+    [{ brands: 'Northloom', sort: 'price-high-low' }, 'brand_price'],
     [{ sort: 'newest' }, 'newest'],
     [{}, 'popularity'],
   ])('%o → %s, no in-memory sort', async (qs, indexName) => {

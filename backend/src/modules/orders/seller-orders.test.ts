@@ -52,7 +52,7 @@ beforeAll(async () => {
   ]);
   const [shirtA, shoesB] = await Promise.all([
     createProduct(sellerA.user.id, { title: 'Seller A Oxford Shirt' }),
-    createProduct(sellerB.user.id, { title: 'Seller B Runner Shoes', brand: 'Puma' }),
+    createProduct(sellerB.user.id, { title: 'Seller B Runner Shoes', brand: 'Trailmark' }),
   ]);
   await placeOrder('PLACED', [
     { product: shirtA, price: 1000, quantity: 2 },

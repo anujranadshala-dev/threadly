@@ -26,7 +26,7 @@ const GoogleDivider: React.FC = () => {
 };
 
 const inputClass =
-  'w-full bg-gray-50 border border-gray-200 text-xs rounded-xl pl-9 pr-3 py-2.5 font-medium focus:outline-none focus:border-rose-500 focus:bg-white';
+  'w-full bg-gray-50 border border-gray-200 text-xs rounded-xl pl-9 pr-3 py-2.5 font-medium focus:outline-none focus:border-teal-500 focus:bg-white';
 
 export const AuthModal: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -88,7 +88,7 @@ export const AuthModal: React.FC = () => {
   return (
     <Modal onClose={close} title={mode === 'login' ? 'Login' : 'Create account'} maxWidth="max-w-md">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 p-6 text-white text-center relative">
+      <div className="bg-gradient-to-r from-teal-800 via-teal-700 to-emerald-600 p-6 text-white text-center relative">
         <button
           onClick={close}
           aria-label="Close"
@@ -96,11 +96,11 @@ export const AuthModal: React.FC = () => {
         >
           <X className="w-5 h-5" />
         </button>
-        <div className="w-12 h-12 bg-white text-rose-700 rounded-xl font-black text-2xl flex items-center justify-center mx-auto shadow-lg mb-2">
+        <div className="w-12 h-12 bg-white text-teal-700 rounded-xl font-black text-2xl flex items-center justify-center mx-auto shadow-lg mb-2">
           M
         </div>
         <p className="text-lg font-black uppercase tracking-tight">Login or Signup</p>
-        <p className="text-xs text-rose-100 font-medium">
+        <p className="text-xs text-teal-100 font-medium">
           Get access to your Orders, Wishlist & Recommendations
         </p>
       </div>
@@ -118,7 +118,7 @@ export const AuthModal: React.FC = () => {
               aria-selected={mode === m}
               onClick={() => switchMode(m)}
               className={`flex-1 py-2.5 text-center border-b-2 transition-colors ${
-                mode === m ? 'border-rose-600 text-rose-700' : 'border-transparent text-gray-500'
+                mode === m ? 'border-teal-600 text-teal-700' : 'border-transparent text-gray-500'
               }`}
             >
               {m === 'login' ? 'Login' : 'Register'}
@@ -185,7 +185,7 @@ export const AuthModal: React.FC = () => {
                 type="checkbox"
                 checked={seller}
                 onChange={e => setSeller(e.target.checked)}
-                className="accent-rose-600"
+                className="accent-teal-600"
               />
               Register as a seller
               <span className="text-[10px] font-bold text-gray-500">(lets you list products)</span>
@@ -195,7 +195,7 @@ export const AuthModal: React.FC = () => {
           {errorText && (
             <p
               role="alert"
-              className="text-xs font-bold text-rose-700 bg-rose-50 p-2.5 rounded-lg border border-rose-200"
+              className="text-xs font-bold text-red-700 bg-red-50 p-2.5 rounded-lg border border-red-200"
             >
               {errorText}
             </p>
@@ -204,7 +204,7 @@ export const AuthModal: React.FC = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 bg-rose-600 text-white font-extrabold text-xs uppercase tracking-wider rounded-xl shadow-lg hover:bg-rose-700 transition-all cursor-pointer disabled:opacity-50"
+            className="w-full py-3 bg-teal-700 text-white font-extrabold text-xs uppercase tracking-wider rounded-xl shadow-lg hover:bg-teal-800 transition-all cursor-pointer disabled:opacity-50"
           >
             {loading ? 'Please wait…' : mode === 'login' ? 'Continue' : 'Create Account'}
           </button>

@@ -1,5 +1,6 @@
 /**
  * Seeds demo users and a realistic catalogue (curated items + generated ones).
+ * Every brand is a made-up Threadly house label; product photos come from Unsplash.
  *
  *   npm run seed                    # 2,000 products
  *   SEED_PRODUCTS=20000 npm run seed  # bigger catalogue for index/explain() demos
@@ -12,7 +13,7 @@
  *   - the admin password comes from SEED_ADMIN_PASSWORD, or a random one is generated and printed once
  *     (the local default "admin1234" is public in this repo)
  *
- *   MONGODB_URI="mongodb+srv://…/myntra?…" SEED_CONFIRM=myntra npm run seed
+ *   MONGODB_URI="mongodb+srv://…/threadly?…" SEED_CONFIRM=threadly npm run seed
  */
 import { randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -108,7 +109,7 @@ const TEMPLATES: Record<Category, Template[]> = {
       gender: 'Men',
       subCategory: 'Topwear',
       nouns: ['Casual Shirt', 'Polo T-shirt', 'Crew-Neck T-shirt', 'Formal Shirt', 'Henley T-shirt'],
-      brands: ['Roadster', 'HRX', 'Arrow', 'Van Heusen', 'U.S. Polo Assn.', 'WROGN', 'Highlander'],
+      brands: ['Northloom', 'Stride Lab', 'Oxbow Tailors', 'Fernhill', 'Cobalt Row', 'Harlan & Pine'],
       price: [399, 2499],
       sizes: APPAREL,
     },
@@ -116,7 +117,7 @@ const TEMPLATES: Record<Category, Template[]> = {
       gender: 'Men',
       subCategory: 'Bottomwear',
       nouns: ['Slim Fit Jeans', 'Chinos', 'Joggers', 'Cargo Trousers', 'Shorts'],
-      brands: ["Levi's", 'Roadster', 'Jack & Jones', 'Mufti', 'Spykar'],
+      brands: ['Indigo Mill', 'Northloom', 'Rivet Supply', 'Selvedge Lab', 'Coastline Denim'],
       price: [599, 3999],
       sizes: ['28', '30', '32', '34', '36'],
     },
@@ -124,7 +125,7 @@ const TEMPLATES: Record<Category, Template[]> = {
       gender: 'Men',
       subCategory: 'Jackets',
       nouns: ['Bomber Jacket', 'Denim Jacket', 'Puffer Jacket', 'Sweatshirt', 'Hoodie'],
-      brands: ['HRX', 'Roadster', 'Puma', 'Adidas', 'Monte Carlo'],
+      brands: ['Stride Lab', 'Northloom', 'Summit Thread', 'Peakform', 'Woolhouse'],
       price: [999, 5999],
       sizes: APPAREL,
     },
@@ -134,7 +135,7 @@ const TEMPLATES: Record<Category, Template[]> = {
       gender: 'Women',
       subCategory: 'Indianwear',
       nouns: ['Kurta Set', 'Anarkali Kurta', 'Saree', 'Straight Kurta', 'Lehenga Choli'],
-      brands: ['Anouk', 'Libas', 'Biba', 'W', 'Sangria', 'Kalini'],
+      brands: ['Kesar & Co.', 'Mehr', 'Saanjh', 'Gulmohar', 'Tanka', 'Noorie'],
       price: [599, 6999],
       sizes: ['XS', 'S', 'M', 'L', 'XL'],
     },
@@ -142,7 +143,7 @@ const TEMPLATES: Record<Category, Template[]> = {
       gender: 'Women',
       subCategory: 'Westernwear',
       nouns: ['Maxi Dress', 'Top', 'Bodycon Dress', 'Shirt', 'Co-ord Set'],
-      brands: ['ONLY', 'Vero Moda', 'SASSAFRAS', 'Tokyo Talkies', 'H&M', 'Mango'],
+      brands: ['Petal Row', 'Marigold Lane', 'Sorrel', 'Vela Studio', 'Juniper Muse', 'Willow & Wren'],
       price: [399, 3999],
       sizes: ['XS', 'S', 'M', 'L', 'XL'],
     },
@@ -150,7 +151,7 @@ const TEMPLATES: Record<Category, Template[]> = {
       gender: 'Women',
       subCategory: 'Bottomwear',
       nouns: ['Wide Leg Jeans', 'Palazzos', 'Skirt', 'Trousers', 'Leggings'],
-      brands: ["Levi's", 'ONLY', 'Roadster', 'Go Colors', 'DressBerry'],
+      brands: ['Indigo Mill', 'Petal Row', 'Northloom', 'Willow & Wren', 'Sorrel'],
       price: [399, 3499],
       sizes: ['26', '28', '30', '32', '34'],
     },
@@ -160,7 +161,7 @@ const TEMPLATES: Record<Category, Template[]> = {
       gender: 'Kids',
       subCategory: 'Boys Clothing',
       nouns: ['T-shirt', 'Shorts Set', 'Shirt', 'Joggers', 'Hoodie'],
-      brands: ['Nautica Kids', 'H&M', 'YK', 'Allen Solly Junior', 'Pantaloons Junior'],
+      brands: ['Little Harbour', 'Tiny Tribe', 'Sprout & Co.', 'Kite Club', 'Playground Supply'],
       price: [299, 1999],
       sizes: ['2-3Y', '4-5Y', '6-7Y', '8-9Y', '10-11Y'],
     },
@@ -168,7 +169,7 @@ const TEMPLATES: Record<Category, Template[]> = {
       gender: 'Kids',
       subCategory: 'Girls Clothing',
       nouns: ['Frock', 'Dress', 'Top & Skirt Set', 'Jumpsuit', 'Leggings'],
-      brands: ['YK', 'H&M', 'Cherry Crumble', 'Hopscotch', 'Gini & Jony'],
+      brands: ['Tiny Tribe', 'Little Harbour', 'Bluebell Kids', 'Doodle Days', 'Pip & Posy'],
       price: [299, 2499],
       sizes: ['2-3Y', '4-5Y', '6-7Y', '8-9Y', '10-11Y'],
     },
@@ -178,7 +179,7 @@ const TEMPLATES: Record<Category, Template[]> = {
       gender: 'Unisex',
       subCategory: 'Sports Shoes',
       nouns: ['Running Shoes', 'Training Shoes', 'Walking Shoes', 'Basketball Shoes'],
-      brands: ['Nike', 'Adidas', 'Puma', 'ASICS', 'Skechers', 'Reebok', 'New Balance'],
+      brands: ['Pacewell', 'Stride Lab', 'Trailmark', 'Apex Run', 'Bounce Lab', 'Kinetic Thread'],
       price: [1499, 12999],
       sizes: ['6', '7', '8', '9', '10', '11'],
     },
@@ -186,7 +187,7 @@ const TEMPLATES: Record<Category, Template[]> = {
       gender: 'Men',
       subCategory: 'Casual Shoes',
       nouns: ['Sneakers', 'Loafers', 'Boat Shoes', 'Chelsea Boots'],
-      brands: ['Red Tape', 'Roadster', 'U.S. Polo Assn.', 'Bata', 'Woodland'],
+      brands: ['Cobbler Lane', 'Northloom', 'Harlan & Pine', 'Wanderlast', 'Brogue & Co.'],
       price: [999, 5999],
       sizes: ['6', '7', '8', '9', '10', '11'],
     },
@@ -194,7 +195,7 @@ const TEMPLATES: Record<Category, Template[]> = {
       gender: 'Women',
       subCategory: 'Heels & Flats',
       nouns: ['Block Heels', 'Flats', 'Sandals', 'Wedges', 'Mules'],
-      brands: ['Mochi', 'Catwalk', 'Metro', 'DressBerry', 'Inc 5'],
+      brands: ['Petal Row', 'Arch & Ankle', 'Marigold Lane', 'Velvet Step', 'Sole Story'],
       price: [599, 3999],
       sizes: ['3', '4', '5', '6', '7', '8'],
     },
@@ -203,14 +204,14 @@ const TEMPLATES: Record<Category, Template[]> = {
     {
       subCategory: 'Lighting',
       nouns: ['Table Lamp', 'Floor Lamp', 'Pendant Light', 'String Lights'],
-      brands: ['Home Centre', 'Philips', 'Pure Home + Living', 'Fabindia Home'],
+      brands: ['Hearthwell', 'Lumen Loft', 'Kiln & Clay', 'Brass Lantern'],
       price: [499, 7999],
       sizes: ['One Size'],
     },
     {
       subCategory: 'Bed Linen',
       nouns: ['Bedsheet Set', 'Comforter', 'Pillow Covers', 'Dohar'],
-      brands: ['Spaces', 'Bombay Dyeing', 'Home Centre', "D'Decor"],
+      brands: ['Hearthwell', 'Cotton Cove', 'Slumber Weave', 'Loomhaus'],
       price: [599, 5999],
       sizes: ['Single', 'Double', 'King'],
     },
@@ -220,7 +221,7 @@ const TEMPLATES: Record<Category, Template[]> = {
       gender: 'Unisex',
       subCategory: 'Skincare',
       nouns: ['Face Serum', 'Sunscreen SPF 50', 'Moisturiser', 'Face Wash', 'Night Cream'],
-      brands: ['MACCARON', 'Minimalist', 'The Derma Co', 'Plum', 'Cetaphil', 'Lakmé'],
+      brands: ['Glowroot', 'Dewdrop Lab', 'Skinlab Basics', 'Aloe Atelier', 'Haldi Botanics'],
       price: [249, 1999],
       sizes: ['30ml', '50ml', '100ml'],
     },
@@ -228,7 +229,7 @@ const TEMPLATES: Record<Category, Template[]> = {
       gender: 'Women',
       subCategory: 'Makeup',
       nouns: ['Matte Lipstick', 'Kajal', 'Foundation', 'Compact', 'Eyeliner'],
-      brands: ['Lakmé', 'Maybelline', 'MAC', 'SUGAR', 'Nykaa Cosmetics'],
+      brands: ['Rougeline', 'Kohl & Co.', 'Bloomshade', 'Velvet Hue', 'Glowroot'],
       price: [199, 2999],
       sizes: ['One Size'],
     },
@@ -369,7 +370,7 @@ async function seedOrderHistory(demoShopperId: mongoose.Types.ObjectId) {
     const [city, state, pincode] = pick(CITIES);
 
     docs.push({
-      orderNumber: `MYN-SEED-${String(i).padStart(5, '0')}`,
+      orderNumber: `THR-SEED-${String(i).padStart(5, '0')}`,
       userId: pick(customerIds),
       items: lines,
       shippingAddress: {
@@ -403,6 +404,20 @@ async function seedOrderHistory(demoShopperId: mongoose.Types.ObjectId) {
       createdAt,
       updatedAt: history[history.length - 1].at,
     });
+  }
+
+  // The admin refunds queue should never be empty in a demo or an E2E run, whatever the random draws were.
+  if (docs.length && !docs.some(d => d.payment.status === 'REFUND_PENDING')) {
+    const d = docs[docs.length - 1];
+    const placedAt = d.createdAt;
+    const cancelledAt = new Date(placedAt.getTime() + 1.1 * DAY);
+    d.status = 'CANCELLED';
+    d.statusHistory = [
+      { status: 'PLACED', at: placedAt },
+      { status: 'CANCELLED', at: cancelledAt },
+    ];
+    d.payment = { method: 'RAZORPAY', status: 'REFUND_PENDING', provider: 'mock', paidAt: placedAt };
+    d.updatedAt = cancelledAt;
   }
   await Order.insertMany(docs, { lean: true });
   return docs.length;

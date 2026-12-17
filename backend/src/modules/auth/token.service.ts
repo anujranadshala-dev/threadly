@@ -6,8 +6,8 @@ import { ApiError } from '../../utils/ApiError.js';
 import type { Role } from '../users/user.model.js';
 import { RefreshToken } from './refreshToken.model.js';
 
-const ISSUER = 'myntra-api';
-const AUDIENCE = 'myntra-web';
+const ISSUER = 'threadly-api';
+const AUDIENCE = 'threadly-web';
 /** A token reused within this window is treated as a benign race (two tabs refreshing), not theft. */
 const REUSE_GRACE_MS = 10_000;
 

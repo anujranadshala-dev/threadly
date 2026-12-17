@@ -191,12 +191,12 @@ export const ChatPanel: React.FC<{ open: boolean; onClose: () => void }> = ({ op
       onKeyDown={e => e.key === 'Escape' && onClose()}
       className="fixed bottom-20 right-4 sm:bottom-24 sm:right-6 z-40 w-[380px] max-w-[calc(100vw-2rem)] h-[600px] max-h-[calc(100vh-7rem)] bg-white rounded-2xl shadow-2xl border border-gray-100 flex flex-col overflow-hidden font-sans"
     >
-      <header className="px-4 py-3 bg-gradient-to-r from-rose-600 to-pink-500 text-white flex items-center justify-between">
+      <header className="px-4 py-3 bg-gradient-to-r from-teal-600 to-teal-500 text-white flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Sparkles className="w-5 h-5" aria-hidden="true" />
           <div>
             <p className="text-sm font-black leading-none">Myra</p>
-            <p className="text-[10px] text-rose-100">AI shopping assistant · may make mistakes</p>
+            <p className="text-[10px] text-teal-100">AI shopping assistant · may make mistakes</p>
           </div>
         </div>
         <div className="flex items-center gap-1">
@@ -239,7 +239,7 @@ export const ChatPanel: React.FC<{ open: boolean; onClose: () => void }> = ({ op
                 <button
                   key={s}
                   onClick={() => send(s)}
-                  className="text-xs font-semibold px-3 py-1.5 rounded-full border border-rose-200 text-rose-700 bg-white hover:bg-rose-50 cursor-pointer"
+                  className="text-xs font-semibold px-3 py-1.5 rounded-full border border-teal-200 text-teal-700 bg-white hover:bg-teal-50 cursor-pointer"
                 >
                   {s}
                 </button>
@@ -272,7 +272,7 @@ export const ChatPanel: React.FC<{ open: boolean; onClose: () => void }> = ({ op
                   {m.error && (
                     <p
                       role="alert"
-                      className="text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"
+                      className="text-xs font-bold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"
                     >
                       {m.error}
                     </p>
@@ -306,7 +306,7 @@ export const ChatPanel: React.FC<{ open: boolean; onClose: () => void }> = ({ op
           disabled={disabled}
           aria-label="Message the assistant"
           placeholder={disabled ? 'Assistant unavailable' : 'Ask about products, orders, returns…'}
-          className="flex-1 resize-none max-h-28 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-rose-400"
+          className="flex-1 resize-none max-h-28 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-teal-400"
         />
         {streaming ? (
           <button
@@ -322,7 +322,7 @@ export const ChatPanel: React.FC<{ open: boolean; onClose: () => void }> = ({ op
             type="submit"
             disabled={!input.trim() || disabled}
             aria-label="Send"
-            className="w-9 h-9 rounded-full bg-rose-600 text-white flex items-center justify-center disabled:opacity-40 cursor-pointer"
+            className="w-9 h-9 rounded-full bg-teal-700 text-white flex items-center justify-center disabled:opacity-40 cursor-pointer"
           >
             <ArrowUp className="w-4 h-4" />
           </button>
@@ -368,7 +368,7 @@ const ProductStrip: React.FC<{ title?: string; products: ProductCardData[] }> = 
               <p className="text-xs mt-0.5">
                 <span className="font-black text-gray-900">{formatPrice(p.price)}</span>
                 {p.discountPercentage > 0 && (
-                  <span className="text-[10px] font-bold text-rose-700 ml-1">
+                  <span className="text-[10px] font-bold text-teal-700 ml-1">
                     {p.discountPercentage}% off
                   </span>
                 )}
@@ -414,7 +414,7 @@ const AddToBagProposal: React.FC<{ product: ProductCardData; size: string; quant
   };
 
   return (
-    <div className="bg-white border border-rose-100 rounded-xl p-3 flex gap-3">
+    <div className="bg-white border border-teal-100 rounded-xl p-3 flex gap-3">
       {product.image && (
         <img
           src={product.image}
@@ -436,7 +436,7 @@ const AddToBagProposal: React.FC<{ product: ProductCardData; size: string; quant
             </span>
             <button
               onClick={() => dispatch(setIsCartOpen(true))}
-              className="text-xs font-bold text-rose-700 hover:underline cursor-pointer"
+              className="text-xs font-bold text-teal-700 hover:underline cursor-pointer"
             >
               View bag
             </button>
@@ -445,7 +445,7 @@ const AddToBagProposal: React.FC<{ product: ProductCardData; size: string; quant
           <button
             onClick={confirm}
             disabled={state === 'adding'}
-            className="mt-1.5 px-3 py-1.5 bg-rose-600 text-white text-[11px] font-extrabold uppercase rounded-lg flex items-center gap-1 disabled:opacity-60 cursor-pointer"
+            className="mt-1.5 px-3 py-1.5 bg-teal-700 text-white text-[11px] font-extrabold uppercase rounded-lg flex items-center gap-1 disabled:opacity-60 cursor-pointer"
           >
             {state === 'adding' ? (
               <Loader2 className="w-3 h-3 animate-spin" aria-hidden="true" />
@@ -456,7 +456,7 @@ const AddToBagProposal: React.FC<{ product: ProductCardData; size: string; quant
           </button>
         )}
         {state === 'error' && (
-          <p role="alert" className="text-[11px] font-bold text-rose-700 mt-1">
+          <p role="alert" className="text-[11px] font-bold text-red-700 mt-1">
             {error}
           </p>
         )}

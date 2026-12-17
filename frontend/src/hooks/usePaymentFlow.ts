@@ -85,10 +85,10 @@ export function usePaymentFlow() {
           amount: payment.amountPaise,
           currency: payment.currency,
           order_id: payment.providerOrderId,
-          name: 'Myntra Clone',
+          name: 'Threadly',
           description: `Order ${order.orderNumber}`,
           prefill: { name: user?.name, email: user?.email, contact: order.shippingAddress.mobile },
-          theme: { color: '#d81b55' },
+          theme: { color: '#0f766e' },
           handler: response => void verify(order.id, response).then(resolve),
           modal: { ondismiss: () => resolve({ status: 'dismissed' }) },
         });

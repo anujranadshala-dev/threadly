@@ -108,8 +108,8 @@ describe('GET /auth/me (access token)', () => {
 
     const expired = jwt.sign({ role: 'user' }, process.env.JWT_ACCESS_SECRET!, {
       subject: userId,
-      issuer: 'myntra-api',
-      audience: 'myntra-web',
+      issuer: 'threadly-api',
+      audience: 'threadly-web',
       expiresIn: -10,
     });
     const expiredRes = await request(app)
@@ -118,7 +118,7 @@ describe('GET /auth/me (access token)', () => {
       .expect(401);
     expect(expiredRes.body.error.message).toMatch(/expired/i);
 
-    const none = jwt.sign({ role: 'admin', sub: userId, iss: 'myntra-api', aud: 'myntra-web' }, '', {
+    const none = jwt.sign({ role: 'admin', sub: userId, iss: 'threadly-api', aud: 'threadly-web' }, '', {
       algorithm: 'none',
     });
     await request(app).get('/api/v1/auth/me').set('Authorization', `Bearer ${none}`).expect(401);

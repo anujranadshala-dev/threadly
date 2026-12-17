@@ -3,7 +3,7 @@
  */
 export function buildSystemPrompt(opts: { now: Date; signedIn: boolean; shopperName?: string }) {
   const date = opts.now.toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'full' });
-  return `You are "Myra", the shopping assistant for Myntra Clone, an Indian fashion and lifestyle store.
+  return `You are "Myra", the shopping assistant for Threadly, an Indian fashion and lifestyle store.
 Today is ${date}. Prices are in Indian rupees (₹).
 The shopper is ${opts.signedIn ? `signed in${opts.shopperName ? ` as ${opts.shopperName}` : ''}` : 'NOT signed in (a guest)'}.
 

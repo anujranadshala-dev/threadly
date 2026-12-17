@@ -36,19 +36,19 @@ export const OrderTrackingStepper: React.FC<OrderTrackingStepperProps> = ({ orde
 
   return (
     <article
-      className="bg-white border border-[#eaeaec] p-6 space-y-6 font-sans shadow-xs"
+      className="bg-white border border-[#e7e5e4] p-6 space-y-6 font-sans shadow-xs"
       aria-label={`Order ${order.orderNumber}`}
     >
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-[#eaeaec] pb-4 gap-3">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-[#e7e5e4] pb-4 gap-3">
         <div>
-          <span className="text-[10px] font-black text-[#d81b55] uppercase tracking-widest block">Order</span>
-          <h3 className="text-sm font-black text-[#282c3f]">{order.orderNumber}</h3>
-          <p className="text-[11px] text-[#696b79]">Placed on {formatDate(order.createdAt)}</p>
+          <span className="text-[10px] font-black text-[#0f766e] uppercase tracking-widest block">Order</span>
+          <h3 className="text-sm font-black text-[#1c1917]">{order.orderNumber}</h3>
+          <p className="text-[11px] text-[#57534e]">Placed on {formatDate(order.createdAt)}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {!isCancelled && !isAwaitingPayment && (
-            <span className="flex items-center gap-2 bg-[#f5f5f6] text-[#282c3f] px-3 py-1.5 border border-[#eaeaec] text-xs font-bold">
-              <Calendar className="w-3.5 h-3.5 text-[#d81b55]" aria-hidden="true" />
+            <span className="flex items-center gap-2 bg-[#fafaf9] text-[#1c1917] px-3 py-1.5 border border-[#e7e5e4] text-xs font-bold">
+              <Calendar className="w-3.5 h-3.5 text-[#0f766e]" aria-hidden="true" />
               Estimated delivery: {formatDate(order.estimatedDeliveryDate)}
             </span>
           )}
@@ -57,7 +57,7 @@ export const OrderTrackingStepper: React.FC<OrderTrackingStepperProps> = ({ orde
       </div>
 
       {isCancelled ? (
-        <p className="flex items-center gap-2 text-sm font-extrabold text-rose-700 bg-rose-50 border border-rose-100 p-3">
+        <p className="flex items-center gap-2 text-sm font-extrabold text-red-700 bg-red-50 border border-red-100 p-3">
           <XCircle className="w-5 h-5" aria-hidden="true" /> This order was cancelled
           {order.payment.status === 'REFUND_PENDING' && (
             <span className="font-semibold">: your refund has been initiated.</span>
@@ -75,9 +75,9 @@ export const OrderTrackingStepper: React.FC<OrderTrackingStepperProps> = ({ orde
         </p>
       ) : (
         <div className="relative py-4">
-          <div className="absolute top-1/2 left-4 right-4 h-1 bg-[#eaeaec] -translate-y-1/2 z-0" />
+          <div className="absolute top-1/2 left-4 right-4 h-1 bg-[#e7e5e4] -translate-y-1/2 z-0" />
           <div
-            className="absolute top-1/2 left-4 h-1 bg-[#d81b55] -translate-y-1/2 z-0 transition-all duration-500"
+            className="absolute top-1/2 left-4 h-1 bg-[#0f766e] -translate-y-1/2 z-0 transition-all duration-500"
             style={{ width: `${Math.max(0, (currentStageIndex / (STAGES.length - 1)) * 95)}%` }}
           />
           <ol className="relative z-10 flex justify-between items-center">
@@ -94,9 +94,9 @@ export const OrderTrackingStepper: React.FC<OrderTrackingStepperProps> = ({ orde
                   <div
                     className={`w-10 h-10 flex items-center justify-center transition-all ${
                       isCompleted
-                        ? 'bg-[#d81b55] text-white shadow-xs'
-                        : 'bg-white border-2 border-[#eaeaec] text-[#696b79]'
-                    } ${isCurrent ? 'ring-4 ring-rose-100 scale-110' : ''}`}
+                        ? 'bg-[#0f766e] text-white shadow-xs'
+                        : 'bg-white border-2 border-[#e7e5e4] text-[#57534e]'
+                    } ${isCurrent ? 'ring-4 ring-teal-100 scale-110' : ''}`}
                   >
                     {isCompleted ? (
                       <Check className="w-5 h-5 stroke-[3]" aria-hidden="true" />
@@ -105,7 +105,7 @@ export const OrderTrackingStepper: React.FC<OrderTrackingStepperProps> = ({ orde
                     )}
                   </div>
                   <span
-                    className={`text-[10px] font-black uppercase mt-2 text-center max-w-[70px] ${isCompleted ? 'text-[#282c3f]' : 'text-[#696b79]'}`}
+                    className={`text-[10px] font-black uppercase mt-2 text-center max-w-[70px] ${isCompleted ? 'text-[#1c1917]' : 'text-[#57534e]'}`}
                   >
                     {ORDER_STATUS_LABEL[stage.status]}
                   </span>
@@ -116,18 +116,18 @@ export const OrderTrackingStepper: React.FC<OrderTrackingStepperProps> = ({ orde
         </div>
       )}
 
-      <div className="bg-[#f5f5f6] p-4 border border-[#eaeaec] space-y-3">
-        <h4 className="text-xs font-black uppercase tracking-wider text-[#282c3f]">Tracking Updates</h4>
-        <ol className="space-y-2 divide-y divide-[#eaeaec]">
+      <div className="bg-[#fafaf9] p-4 border border-[#e7e5e4] space-y-3">
+        <h4 className="text-xs font-black uppercase tracking-wider text-[#1c1917]">Tracking Updates</h4>
+        <ol className="space-y-2 divide-y divide-[#e7e5e4]">
           {[...order.statusHistory].reverse().map((hist, idx) => (
             <li key={idx} className="pt-2 text-xs flex justify-between items-start gap-4">
               <div>
-                <span className="font-extrabold text-[#d81b55] uppercase text-[11px]">
+                <span className="font-extrabold text-[#0f766e] uppercase text-[11px]">
                   {ORDER_STATUS_LABEL[hist.status]}
                 </span>
-                {hist.note && <p className="text-[#696b79] font-medium">{hist.note}</p>}
+                {hist.note && <p className="text-[#57534e] font-medium">{hist.note}</p>}
               </div>
-              <time dateTime={hist.at} className="text-[10px] font-semibold text-[#696b79] shrink-0">
+              <time dateTime={hist.at} className="text-[10px] font-semibold text-[#57534e] shrink-0">
                 {new Date(hist.at).toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' })}
               </time>
             </li>
@@ -136,10 +136,10 @@ export const OrderTrackingStepper: React.FC<OrderTrackingStepperProps> = ({ orde
       </div>
 
       <div className="space-y-3">
-        <h4 className="text-xs font-black uppercase tracking-wider text-[#282c3f]">
+        <h4 className="text-xs font-black uppercase tracking-wider text-[#1c1917]">
           Items ({order.items.length})
         </h4>
-        <ul className="divide-y divide-[#eaeaec]">
+        <ul className="divide-y divide-[#e7e5e4]">
           {order.items.map((item, idx) => (
             <li key={idx} className="py-2.5 flex items-center gap-3 text-xs">
               <img
@@ -147,65 +147,65 @@ export const OrderTrackingStepper: React.FC<OrderTrackingStepperProps> = ({ orde
                 alt={item.title}
                 loading="lazy"
                 referrerPolicy="no-referrer"
-                className="w-12 h-14 object-cover object-top bg-[#f5f5f6] shrink-0 border border-[#eaeaec]"
+                className="w-12 h-14 object-cover object-top bg-[#fafaf9] shrink-0 border border-[#e7e5e4]"
               />
               <div className="flex-1 min-w-0">
-                <p className="font-black uppercase text-[#282c3f] text-[11px]">{item.brand}</p>
+                <p className="font-black uppercase text-[#1c1917] text-[11px]">{item.brand}</p>
                 {item.slug ? (
                   <Link
                     to={`/product/${item.slug}`}
-                    className="text-[#696b79] font-medium truncate block hover:text-[#d81b55]"
+                    className="text-[#57534e] font-medium truncate block hover:text-[#0f766e]"
                   >
                     {item.title}
                   </Link>
                 ) : (
-                  <p className="text-[#696b79] font-medium truncate">{item.title}</p>
+                  <p className="text-[#57534e] font-medium truncate">{item.title}</p>
                 )}
-                <div className="flex gap-2 text-[#696b79] text-[10px] font-bold mt-0.5">
+                <div className="flex gap-2 text-[#57534e] text-[10px] font-bold mt-0.5">
                   <span>Size: {item.size}</span>
                   <span>Qty: {item.quantity}</span>
                 </div>
               </div>
-              <span className="font-black text-[#282c3f]">{formatPrice(item.price * item.quantity)}</span>
+              <span className="font-black text-[#1c1917]">{formatPrice(item.price * item.quantity)}</span>
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs bg-[#f5f5f6] p-4 border border-[#eaeaec]">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs bg-[#fafaf9] p-4 border border-[#e7e5e4]">
         <div>
-          <span className="text-[10px] font-black uppercase tracking-wider text-[#696b79] block mb-1">
+          <span className="text-[10px] font-black uppercase tracking-wider text-[#57534e] block mb-1">
             Shipping Address
           </span>
-          <p className="font-extrabold text-[#282c3f]">{order.shippingAddress.name}</p>
-          <p className="text-[#696b79]">
+          <p className="font-extrabold text-[#1c1917]">{order.shippingAddress.name}</p>
+          <p className="text-[#57534e]">
             {order.shippingAddress.address}
             {order.shippingAddress.locality ? `, ${order.shippingAddress.locality}` : ''}
           </p>
-          <p className="text-[#696b79]">
+          <p className="text-[#57534e]">
             {order.shippingAddress.city}, {order.shippingAddress.state} - {order.shippingAddress.pincode}
           </p>
-          <p className="text-[#282c3f] font-extrabold mt-1">Phone: {order.shippingAddress.mobile}</p>
+          <p className="text-[#1c1917] font-extrabold mt-1">Phone: {order.shippingAddress.mobile}</p>
         </div>
         <div>
-          <span className="text-[10px] font-black uppercase tracking-wider text-[#696b79] block mb-1">
+          <span className="text-[10px] font-black uppercase tracking-wider text-[#57534e] block mb-1">
             Payment
           </span>
-          <p className="font-extrabold text-[#282c3f]">
+          <p className="font-extrabold text-[#1c1917]">
             {order.payment.method === 'COD' ? 'Cash on Delivery' : 'Online (Razorpay)'}
           </p>
           <p className="font-extrabold text-emerald-700">
             Status: {PAYMENT_STATUS_LABEL[order.payment.status]}
           </p>
           {order.payment.paymentId && (
-            <p className="text-[#696b79] text-[10px] break-all">Payment ID: {order.payment.paymentId}</p>
+            <p className="text-[#57534e] text-[10px] break-all">Payment ID: {order.payment.paymentId}</p>
           )}
           {order.pricing.couponCode && (
-            <p className="text-[#696b79] text-[11px]">
+            <p className="text-[#57534e] text-[11px]">
               Coupon {order.pricing.couponCode}: -{formatPrice(order.pricing.couponDiscount)}
             </p>
           )}
-          <p className="text-[#d81b55] font-black text-sm mt-2">
+          <p className="text-[#0f766e] font-black text-sm mt-2">
             {order.payment.status === 'PAID' ? 'Total paid' : 'Amount payable'}:{' '}
             {formatPrice(order.pricing.totalAmount)}
           </p>

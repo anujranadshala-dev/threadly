@@ -10,7 +10,7 @@ import { getApiError } from '@/api/baseApi';
 import { formatPrice } from '@/utils/format';
 
 const Chip: React.FC<{ label: string; onRemove: () => void }> = ({ label, onRemove }) => (
-  <span className="bg-rose-50 text-rose-700 font-bold px-2.5 py-1 rounded-full border border-rose-200 flex items-center gap-1">
+  <span className="bg-teal-50 text-teal-700 font-bold px-2.5 py-1 rounded-full border border-teal-200 flex items-center gap-1">
     {label}
     <button onClick={onRemove} aria-label={`Remove filter ${label}`} className="cursor-pointer">
       <X className="w-3 h-3" />
@@ -50,7 +50,7 @@ export const ProductGrid: React.FC = () => {
           </h2>
           {filters.search && (
             <p className="text-xs text-gray-500 mt-0.5">
-              Showing results for "<span className="font-semibold text-rose-700">{filters.search}</span>"
+              Showing results for "<span className="font-semibold text-teal-700">{filters.search}</span>"
             </p>
           )}
         </div>
@@ -61,7 +61,7 @@ export const ProductGrid: React.FC = () => {
           <select
             value={filters.sortBy}
             onChange={e => dispatch(setFilters({ sortBy: e.target.value as SortOption }))}
-            className="bg-gray-50 border border-gray-200 text-xs font-bold text-gray-800 rounded-md px-3 py-1.5 focus:outline-none focus:border-rose-400 cursor-pointer"
+            className="bg-gray-50 border border-gray-200 text-xs font-bold text-gray-800 rounded-md px-3 py-1.5 focus:outline-none focus:border-teal-400 cursor-pointer"
           >
             {SORT_OPTIONS.map(o => (
               <option key={o.value} value={o.value}>
@@ -108,7 +108,7 @@ export const ProductGrid: React.FC = () => {
           )}
           <button
             onClick={() => dispatch(resetFilters())}
-            className="text-[11px] font-bold text-gray-500 hover:text-rose-700 underline ml-2 cursor-pointer"
+            className="text-[11px] font-bold text-gray-500 hover:text-teal-700 underline ml-2 cursor-pointer"
           >
             Clear All
           </button>
@@ -118,13 +118,13 @@ export const ProductGrid: React.FC = () => {
       {isError ? (
         <div
           role="alert"
-          className="bg-white border border-rose-100 rounded-xl p-12 text-center space-y-4 shadow-sm"
+          className="bg-white border border-red-100 rounded-xl p-12 text-center space-y-4 shadow-sm"
         >
           <h3 className="text-lg font-extrabold text-gray-900">Couldn't load products</h3>
           <p className="text-xs text-gray-500">{getApiError(error).message}</p>
           <button
             onClick={() => refetch()}
-            className="inline-flex items-center gap-2 bg-rose-600 text-white font-bold text-xs uppercase tracking-wider px-6 py-2.5 rounded-lg shadow-md hover:bg-rose-700 cursor-pointer"
+            className="inline-flex items-center gap-2 bg-teal-700 text-white font-bold text-xs uppercase tracking-wider px-6 py-2.5 rounded-lg shadow-md hover:bg-teal-800 cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" /> Retry
           </button>
@@ -147,17 +147,17 @@ export const ProductGrid: React.FC = () => {
         </div>
       ) : products.length === 0 ? (
         <div className="bg-white border border-gray-100 rounded-xl p-12 text-center space-y-4 shadow-sm">
-          <div className="w-16 h-16 bg-rose-50 rounded-full flex items-center justify-center text-rose-500 mx-auto">
+          <div className="w-16 h-16 bg-teal-50 rounded-full flex items-center justify-center text-teal-500 mx-auto">
             <PackageX className="w-8 h-8" aria-hidden="true" />
           </div>
           <h3 className="text-lg font-extrabold text-gray-900">No products match your filters</h3>
           <p className="text-xs text-gray-500 max-w-sm mx-auto">
             Try widening your price range, clearing brand filters, or searching for broader terms like
-            "shirt", "jeans", or "nike".
+            "shirt", "jeans", or "kurta".
           </p>
           <button
             onClick={() => dispatch(resetFilters())}
-            className="bg-rose-600 text-white font-bold text-xs uppercase tracking-wider px-6 py-2.5 rounded-lg shadow-md hover:bg-rose-700 transition-colors cursor-pointer"
+            className="bg-teal-700 text-white font-bold text-xs uppercase tracking-wider px-6 py-2.5 rounded-lg shadow-md hover:bg-teal-800 transition-colors cursor-pointer"
           >
             Reset All Filters
           </button>

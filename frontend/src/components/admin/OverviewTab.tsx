@@ -134,7 +134,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({ isAdmin, firstName, on
             <button
               type="button"
               onClick={() => onNavigate('orders')}
-              className="text-xs font-bold text-rose-700 hover:underline cursor-pointer"
+              className="text-xs font-bold text-teal-700 hover:underline cursor-pointer"
             >
               See all
             </button>
@@ -189,7 +189,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({ isAdmin, firstName, on
                     onClick={() => onNavigate('products', { q: p.title })}
                     aria-label={`Restock ${p.title}`}
                     className={`shrink-0 px-2 py-1 rounded font-bold cursor-pointer ${
-                      p.stock === 0 ? 'bg-rose-50 text-rose-700' : 'bg-amber-50 text-amber-800'
+                      p.stock === 0 ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-800'
                     }`}
                   >
                     {p.stock === 0 ? 'Out of stock' : `${p.stock} left`} · Restock
@@ -223,7 +223,7 @@ const Stat: React.FC<{ label: string; hint: string; value?: string; onClick?: ()
     <button
       type="button"
       onClick={onClick}
-      className={`${cardClass} p-4 text-left hover:border-rose-300 cursor-pointer`}
+      className={`${cardClass} p-4 text-left hover:border-teal-300 cursor-pointer`}
     >
       {body}
     </button>
@@ -242,15 +242,15 @@ const AttentionCard: React.FC<{
   <button
     type="button"
     onClick={onClick}
-    className={`${cardClass} p-4 flex items-start gap-3 text-left hover:border-rose-300 cursor-pointer group`}
+    className={`${cardClass} p-4 flex items-start gap-3 text-left hover:border-teal-300 cursor-pointer group`}
   >
-    <span className="w-10 h-10 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+    <span className="w-10 h-10 rounded-full bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
       {icon}
     </span>
     <span className="flex-1 min-w-0">
       <span className="block text-sm font-extrabold text-gray-900">{title}</span>
       <span className="block text-xs text-gray-600">{text}</span>
-      <span className="mt-1.5 text-xs font-bold text-rose-700 inline-flex items-center gap-1">
+      <span className="mt-1.5 text-xs font-bold text-teal-700 inline-flex items-center gap-1">
         {action}
         <ArrowRight
           className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform"

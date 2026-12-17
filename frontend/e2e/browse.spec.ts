@@ -13,8 +13,8 @@ test.describe('guest browsing', () => {
   test('search, filter and suggestions', async ({ page }) => {
     await page.goto('/');
     // Suggestions come from the API as you type.
-    await page.getByRole('searchbox', { name: 'Search products' }).fill('ro');
-    await expect(page.getByRole('button', { name: 'Roadster' })).toBeVisible();
+    await page.getByRole('searchbox', { name: 'Search products' }).fill('no');
+    await expect(page.getByRole('button', { name: 'Northloom' })).toBeVisible();
 
     await search(page, 'shirt');
     const count = page.locator('section[aria-label="Products"] article');

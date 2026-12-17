@@ -74,7 +74,7 @@ export const AddressManager: React.FC<AddressManagerProps> = ({
       placeholder={placeholder}
       value={String(formData[key] ?? '')}
       onChange={e => setFormData({ ...formData, [key]: e.target.value })}
-      className="bg-white border border-gray-200 p-2.5 rounded-lg focus:outline-none focus:border-rose-500 font-medium"
+      className="bg-white border border-gray-200 p-2.5 rounded-lg focus:outline-none focus:border-teal-500 font-medium"
       {...props}
     />
   );
@@ -86,7 +86,7 @@ export const AddressManager: React.FC<AddressManagerProps> = ({
         {!showAddForm && (
           <button
             onClick={() => setShowAddForm(true)}
-            className="text-xs font-bold text-rose-700 hover:underline flex items-center gap-1 cursor-pointer"
+            className="text-xs font-bold text-teal-700 hover:underline flex items-center gap-1 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" /> Add New Address
           </button>
@@ -103,7 +103,7 @@ export const AddressManager: React.FC<AddressManagerProps> = ({
               onClick={() => onSelectAddress(addr)}
               className={`p-4 rounded-xl border-2 transition-all cursor-pointer relative ${
                 isSelected
-                  ? 'border-rose-600 bg-rose-50/40 shadow-sm'
+                  ? 'border-teal-600 bg-teal-50/40 shadow-sm'
                   : 'border-gray-200 bg-white hover:border-gray-300'
               }`}
             >
@@ -115,11 +115,11 @@ export const AddressManager: React.FC<AddressManagerProps> = ({
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  {isSelected && <Check className="w-4 h-4 text-rose-700 font-bold" />}
+                  {isSelected && <Check className="w-4 h-4 text-teal-700 font-bold" />}
                   <button
                     onClick={e => handleDelete(addr.id, e)}
                     aria-label={`Delete address ${addr.name}`}
-                    className="text-gray-300 hover:text-rose-700 p-1 transition-colors"
+                    className="text-gray-300 hover:text-red-700 p-1 transition-colors"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -167,7 +167,7 @@ export const AddressManager: React.FC<AddressManagerProps> = ({
             placeholder="Flat, House no., Building, Street Address *"
             value={formData.address}
             onChange={e => setFormData({ ...formData, address: e.target.value })}
-            className="w-full bg-white border border-gray-200 p-2.5 rounded-lg text-xs font-medium focus:outline-none focus:border-rose-500"
+            className="w-full bg-white border border-gray-200 p-2.5 rounded-lg text-xs font-medium focus:outline-none focus:border-teal-500"
             rows={2}
           />
           <div className="flex items-center gap-3">
@@ -179,14 +179,14 @@ export const AddressManager: React.FC<AddressManagerProps> = ({
                   name="addrType"
                   checked={formData.type === type}
                   onChange={() => setFormData({ ...formData, type })}
-                  className="text-rose-700 focus:ring-rose-500"
+                  className="text-teal-700 focus:ring-teal-500"
                 />
                 <span>{type}</span>
               </label>
             ))}
           </div>
           {errors.length > 0 && (
-            <ul role="alert" className="text-[11px] font-bold text-rose-700 space-y-0.5">
+            <ul role="alert" className="text-[11px] font-bold text-red-700 space-y-0.5">
               {errors.map(m => (
                 <li key={m}>{m}</li>
               ))}
@@ -196,7 +196,7 @@ export const AddressManager: React.FC<AddressManagerProps> = ({
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2 bg-rose-600 text-white font-bold text-xs uppercase rounded-lg shadow hover:bg-rose-700 cursor-pointer disabled:opacity-60 flex items-center gap-1.5"
+              className="px-5 py-2 bg-teal-700 text-white font-bold text-xs uppercase rounded-lg shadow hover:bg-teal-800 cursor-pointer disabled:opacity-60 flex items-center gap-1.5"
             >
               {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />}
               {submitLabel}

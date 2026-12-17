@@ -38,7 +38,7 @@ export const TrendingStrip: React.FC = () => {
     <section aria-labelledby="trending-heading" className="mb-8">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
-          <Flame className="w-4 h-4 text-[#d81b55]" aria-hidden="true" />
+          <Flame className="w-4 h-4 text-[#0f766e]" aria-hidden="true" />
           <h2 id="trending-heading" className="text-sm font-extrabold uppercase tracking-wider text-gray-900">
             Trending this week
           </h2>
@@ -50,7 +50,7 @@ export const TrendingStrip: React.FC = () => {
               onClick={() => page(dir)}
               disabled={dir === -1 ? edges.start : edges.end}
               aria-label={dir === -1 ? 'Scroll trending left' : 'Scroll trending right'}
-              className="w-8 h-8 rounded-full border border-[#eaeaec] bg-white flex items-center justify-center text-[#282c3f] shadow-xs hover:border-[#282c3f] disabled:opacity-30 disabled:hover:border-[#eaeaec] cursor-pointer disabled:cursor-default transition-colors"
+              className="w-8 h-8 rounded-full border border-[#e7e5e4] bg-white flex items-center justify-center text-[#1c1917] shadow-xs hover:border-[#1c1917] disabled:opacity-30 disabled:hover:border-[#e7e5e4] cursor-pointer disabled:cursor-default transition-colors"
             >
               {dir === -1 ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
             </button>

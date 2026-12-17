@@ -40,9 +40,9 @@ const toView = (order: OrderDocument | Record<string, unknown>) =>
     ? order.toJSON()
     : serializeDoc(order as Record<string, unknown>);
 
-/** Human-friendly and unguessable, e.g. MYN-M5X2K9-4F1A. The unique index guarantees uniqueness. */
+/** Human-friendly and unguessable, e.g. THR-M5X2K9-4F1A. The unique index guarantees uniqueness. */
 const newOrderNumber = () =>
-  `MYN-${Date.now().toString(36).toUpperCase()}-${randomBytes(2).toString('hex').toUpperCase()}`;
+  `THR-${Date.now().toString(36).toUpperCase()}-${randomBytes(2).toString('hex').toUpperCase()}`;
 
 const addDays = (d: Date, days: number) => new Date(d.getTime() + days * 86_400_000);
 

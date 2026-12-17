@@ -27,7 +27,7 @@ export const IMG = 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c
 export async function createProduct(sellerId: string, overrides: Record<string, unknown> = {}) {
   counter += 1;
   const title = (overrides.title as string) ?? `Product ${counter}`;
-  const brand = (overrides.brand as string) ?? 'Roadster';
+  const brand = (overrides.brand as string) ?? 'Northloom';
   return Product.create({
     title,
     brand,

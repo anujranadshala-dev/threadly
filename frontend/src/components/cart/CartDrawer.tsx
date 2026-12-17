@@ -61,9 +61,9 @@ export const CartDrawer: React.FC = () => {
     <Modal onClose={close} title="Shopping bag" variant="drawer" maxWidth="max-w-md">
       <div className="p-4 sm:p-6 border-b border-gray-100 flex items-center justify-between bg-white">
         <div className="flex items-center gap-2">
-          <ShoppingBag className="w-5 h-5 text-rose-700" aria-hidden="true" />
+          <ShoppingBag className="w-5 h-5 text-teal-700" aria-hidden="true" />
           <p className="text-base font-extrabold text-gray-900 uppercase tracking-tight">
-            Shopping Bag <span className="text-xs text-rose-700">({summary?.itemCount ?? 0} items)</span>
+            Shopping Bag <span className="text-xs text-teal-700">({summary?.itemCount ?? 0} items)</span>
           </p>
         </div>
         <button
@@ -78,11 +78,11 @@ export const CartDrawer: React.FC = () => {
       <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
         {isLoading ? (
           <div className="py-16 flex justify-center" role="status">
-            <Loader2 className="w-6 h-6 animate-spin text-rose-700" aria-label="Loading bag" />
+            <Loader2 className="w-6 h-6 animate-spin text-teal-700" aria-label="Loading bag" />
           </div>
         ) : items.length === 0 ? (
           <div className="py-16 text-center space-y-4">
-            <div className="w-16 h-16 bg-rose-50 text-rose-500 rounded-full flex items-center justify-center mx-auto">
+            <div className="w-16 h-16 bg-teal-50 text-teal-500 rounded-full flex items-center justify-center mx-auto">
               <ShoppingBag className="w-8 h-8" aria-hidden="true" />
             </div>
             <p className="text-sm font-extrabold text-gray-900 uppercase tracking-wide">Your Bag is Empty</p>
@@ -91,7 +91,7 @@ export const CartDrawer: React.FC = () => {
             </p>
             <button
               onClick={close}
-              className="px-6 py-2.5 bg-rose-600 text-white font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-rose-700 shadow cursor-pointer"
+              className="px-6 py-2.5 bg-teal-700 text-white font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-teal-800 shadow cursor-pointer"
             >
               Start Shopping
             </button>
@@ -99,9 +99,9 @@ export const CartDrawer: React.FC = () => {
         ) : (
           <>
             {/* Coupons */}
-            <div className="bg-rose-50/60 border border-rose-100 p-3.5 rounded-xl space-y-2">
-              <div className="flex items-center gap-2 text-xs font-bold text-rose-800">
-                <Tag className="w-4 h-4 text-rose-700" aria-hidden="true" />
+            <div className="bg-teal-50/60 border border-teal-100 p-3.5 rounded-xl space-y-2">
+              <div className="flex items-center gap-2 text-xs font-bold text-teal-800">
+                <Tag className="w-4 h-4 text-teal-700" aria-hidden="true" />
                 <span>Apply Coupons</span>
               </div>
               {summary?.couponCode ? (
@@ -114,7 +114,7 @@ export const CartDrawer: React.FC = () => {
                   </div>
                   <button
                     onClick={() => removeCoupon()}
-                    className="text-[11px] font-bold text-rose-700 hover:underline cursor-pointer"
+                    className="text-[11px] font-bold text-red-700 hover:underline cursor-pointer"
                   >
                     Remove
                   </button>
@@ -131,18 +131,18 @@ export const CartDrawer: React.FC = () => {
                         setCouponError(null);
                       }}
                       placeholder="Enter coupon code"
-                      className="flex-1 min-w-0 bg-white border border-rose-200 rounded-lg px-3 py-1.5 text-xs uppercase font-semibold focus:outline-none focus:ring-1 focus:ring-rose-400"
+                      className="flex-1 min-w-0 bg-white border border-teal-200 rounded-lg px-3 py-1.5 text-xs uppercase font-semibold focus:outline-none focus:ring-1 focus:ring-teal-400"
                     />
                     <button
                       type="submit"
                       disabled={applyState.isLoading}
-                      className="px-3 py-1.5 bg-rose-600 text-white font-bold text-xs uppercase rounded-lg hover:bg-rose-700 transition-colors cursor-pointer disabled:opacity-60"
+                      className="px-3 py-1.5 bg-teal-700 text-white font-bold text-xs uppercase rounded-lg hover:bg-teal-800 transition-colors cursor-pointer disabled:opacity-60"
                     >
                       Apply
                     </button>
                   </form>
                   {couponError && (
-                    <p role="alert" className="text-[11px] font-bold text-rose-700">
+                    <p role="alert" className="text-[11px] font-bold text-red-700">
                       {couponError}
                     </p>
                   )}
@@ -153,7 +153,7 @@ export const CartDrawer: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setCouponInput(c.code)}
-                            className="font-extrabold text-rose-700 hover:underline cursor-pointer"
+                            className="font-extrabold text-teal-700 hover:underline cursor-pointer"
                           >
                             {c.code}
                           </button>{' '}
@@ -191,12 +191,12 @@ export const CartDrawer: React.FC = () => {
           <div className="flex items-center justify-between mb-3">
             <div>
               <span className="text-[10px] font-extrabold uppercase text-gray-500 block">Total Amount</span>
-              <span className="text-lg font-black text-rose-700">{formatPrice(summary.totalAmount)}</span>
+              <span className="text-lg font-black text-teal-700">{formatPrice(summary.totalAmount)}</span>
             </div>
             <button
               onClick={proceedToCheckout}
               disabled={!cart?.checkoutReady}
-              className="px-6 py-3 bg-rose-600 text-white font-extrabold text-xs uppercase tracking-wider rounded-xl shadow-lg hover:bg-rose-700 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+              className="px-6 py-3 bg-teal-700 text-white font-extrabold text-xs uppercase tracking-wider rounded-xl shadow-lg hover:bg-teal-800 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
             >
               <span>Place Order</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -257,7 +257,7 @@ const CartLineRow: React.FC<{ item: CartLine; onNavigate: () => void }> = ({ ite
             </div>
             <button
               onClick={() => removeItem(item.id)}
-              className="text-gray-500 hover:text-rose-700 p-1"
+              className="text-gray-500 hover:text-red-700 p-1"
               aria-label={`Remove ${p?.title ?? 'item'} from bag`}
             >
               <Trash2 className="w-4 h-4" />

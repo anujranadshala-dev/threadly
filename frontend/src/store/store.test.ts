@@ -45,7 +45,7 @@ describe('filters → API query params', () => {
         ...initialFilters,
         search: ' shirt ',
         category: 'Men',
-        brands: ['Nike', 'HRX'],
+        brands: ['Stride Lab', 'Pacewell'],
         maxPrice: 2000,
         discountMin: 30,
         minRating: 4,
@@ -59,7 +59,7 @@ describe('filters → API query params', () => {
       sort: 'price-low-high',
       search: 'shirt',
       category: 'Men',
-      brands: 'HRX,Nike',
+      brands: 'Pacewell,Stride Lab',
       maxPrice: 2000,
       discountMin: 30,
       minRating: 4,
@@ -77,7 +77,7 @@ describe('filters → API query params', () => {
     store.dispatch(setFilters({ category: 'Women' }));
     expect(store.getState().filter.page).toBe(1);
     store.dispatch(setPage(2));
-    store.dispatch(toggleBrand('Nike'));
+    store.dispatch(toggleBrand('Pacewell'));
     expect(store.getState().filter.page).toBe(1);
   });
 });

@@ -68,7 +68,7 @@ function buildFilters(q: ListProductsInput, includeBrands: boolean): Clause[] {
 
 /**
  * Relevance: a match in the title outweighs a brand match, which outweighs tags or description.
- * `fuzzy` tolerates one typo after the first character ("nkie" → Nike, "jakcet" → jacket).
+ * `fuzzy` tolerates one typo after the first character ("pacwell" → Pacewell, "jakcet" → jacket).
  */
 export function buildSearchOperator(q: ListProductsInput, { includeBrands = true } = {}): Clause {
   const text = (path: string, boost: number) => ({

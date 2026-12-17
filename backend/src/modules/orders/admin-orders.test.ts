@@ -21,7 +21,7 @@ beforeAll(async () => {
       {
         productId: shopper.user._id,
         title: 'Kurta',
-        brand: 'Biba',
+        brand: 'Saanjh',
         size: 'M',
         price: 1200,
         originalPrice: 2400,

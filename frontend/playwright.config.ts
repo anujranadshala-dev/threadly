@@ -53,7 +53,7 @@ export default defineConfig({
         NODE_ENV: 'test', // also disables rate limiting for the many logins
         LOG_LEVEL: 'warn',
         PORT: String(API_PORT),
-        MONGODB_URI: `mongodb://127.0.0.1:${DB_PORT}/myntra_e2e?replicaSet=rs0`,
+        MONGODB_URI: `mongodb://127.0.0.1:${DB_PORT}/threadly_e2e?replicaSet=rs0`,
         JWT_ACCESS_SECRET: 'e2e-secret-that-is-definitely-longer-than-32-characters',
         BCRYPT_ROUNDS: '4',
         CORS_ORIGINS: `http://localhost:${WEB_PORT}`,

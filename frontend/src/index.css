@@ -2,10 +2,12 @@
 
 @layer base {
   :root {
-    --myntra-pink: #d81b55;
-    --ink: #282c3f;
-    --soft-bg: #f5f5f6;
-    --border: #eaeaec;
+    /* Threadly palette: deep teal accent on warm stone neutrals. */
+    --brand: #0f766e;
+    --brand-dark: #115e59;
+    --ink: #1c1917;
+    --soft-bg: #fafaf9;
+    --border: #e7e5e4;
   }
 
   body {
@@ -25,38 +27,38 @@
   font-family: 'Playfair Display', Georgia, serif;
 }
 
-.bg-editorial-pink {
-  background-color: #d81b55;
+.bg-brand {
+  background-color: var(--brand);
 }
 
-.text-editorial-pink {
-  color: #d81b55;
+.text-brand {
+  color: var(--brand);
 }
 
-.border-editorial-pink {
-  border-color: #d81b55;
+.border-brand {
+  border-color: var(--brand);
 }
 
 .bg-ink {
-  background-color: #282c3f;
+  background-color: #1c1917;
 }
 
 .text-ink {
-  color: #282c3f;
+  color: #1c1917;
 }
 
 .border-ink {
-  border-color: #282c3f;
+  border-color: #1c1917;
 }
 
 .editorial-card {
   background: white;
-  border: 1px solid #eaeaec;
+  border: 1px solid #e7e5e4;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .editorial-card:hover {
-  box-shadow: 0 10px 30px -10px rgba(40, 44, 63, 0.12);
+  box-shadow: 0 10px 30px -10px rgba(28, 25, 23, 0.12);
   transform: translateY(-2px);
 }
 
@@ -66,10 +68,10 @@
  * ------------------------------------------------------------------------------------------- */
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #d4d5d9 transparent;
+  scrollbar-color: #d6d3d1 transparent;
 }
 .custom-scrollbar:hover {
-  scrollbar-color: #a9abb3 transparent;
+  scrollbar-color: #a8a29e transparent;
 }
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
@@ -78,11 +80,11 @@
   background: transparent;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #d4d5d9;
+  background: #d6d3d1;
   border-radius: 999px;
 }
 .custom-scrollbar:hover::-webkit-scrollbar-thumb {
-  background: #a9abb3;
+  background: #a8a29e;
 }
 
 /* Scrollable without a visible scrollbar (navigation via buttons; touch swipe still works). */

@@ -38,7 +38,7 @@ const stagesOf = (plan?: Plan): string[] =>
 const SCENARIOS: Record<string, Record<string, string>> = {
   'Men, under ₹2000, price low→high': { category: 'Men', maxPrice: '2000', sort: 'price-low-high' },
   'Footwear, most popular': { category: 'Footwear', sort: 'popularity' },
-  'Brand = Nike, price high→low': { brands: 'Nike', sort: 'price-high-low' },
+  'Brand = Pacewell, price high→low': { brands: 'Pacewell', sort: 'price-high-low' },
   'New arrivals (all)': { sort: 'newest' },
 };
 
