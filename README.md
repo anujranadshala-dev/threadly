@@ -6,7 +6,7 @@ products, checks your bag and tracks your orders by calling the store's own APIs
 [![Build](https://github.com/anujranadshala-dev/threadly/actions/workflows/build.yml/badge.svg)](https://github.com/anujranadshala-dev/threadly/actions/workflows/build.yml)
 [![Test](https://github.com/anujranadshala-dev/threadly/actions/workflows/test.yml/badge.svg)](https://github.com/anujranadshala-dev/threadly/actions/workflows/test.yml)
 
-**[Live demo](https://myntra-e-commerce-amber.vercel.app/)** · **[API docs](https://myntra-api-hk37.onrender.com/api/docs)** · **[API status](https://myntra-api-hk37.onrender.com/api/v1/health/ready)**
+**[Live demo](https://threadly-frontend.vercel.app/)** · **[API docs](https://threadly-frontend.vercel.app/api/docs)** · **[API status](https://threadly-frontend.vercel.app/api/v1/health/ready)**
 
 > The API runs on Render's free plan, which sleeps when idle. The **first** visit after a quiet spell can take
 > 30–60 seconds; after that it is fast.
