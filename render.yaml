@@ -4,7 +4,7 @@ services:
   - type: web
     # The live service's name. Render matches Blueprint services by name, so changing this line alone
     # creates a second service. See "Renaming the Render service" in docs/DEPLOYMENT.md.
-    name: myntra-api
+    name: threadly-api
     runtime: node
     rootDir: backend
     plan: free # sleeps after inactivity, so the first request can take ~30-60s ("cold start")
